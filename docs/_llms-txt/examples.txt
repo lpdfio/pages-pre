@@ -1,0 +1,2188 @@
+<SYSTEM>Examples: whole documents: a letter, a résumé, an invoice, a report, a contract, a brochure and a book</SYSTEM>
+
+# Admission letter
+
+> A one-page admission letter PDF on a university letterhead, with the crest loaded as an image. Get the XML and render it in JavaScript, Python, Java, C# or PHP.
+
+A one-page letter on a university letterhead, with the crest loaded as an image.
+
+[document.xml](/docs/examples/admission-letter/document.xml)
+
+[The admission letter, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/admission-letter/document.pdf)
+
+## What it shows
+
+```text
+A one-page letter, the simplest example: text in a column, and a crest that is an image.
+
+
+  assets   declare an image once, with a name and the path of a PNG or JPEG file
+  img      place it by that name, and give it a width: the height follows its proportions
+  layout   a column stacks the lines of the letter, and a row puts the crest beside the letterhead
+```
+
+## Fonts and images
+
+The document names 1 file, which go in an `assets` folder next to it. In Visual Studio Code, **Lpdf: New Document** puts them there.
+
+* [assets/images/crest.png](/docs/examples/admission-letter/assets/images/crest.png)
+
+## The document
+
+* XML
+
+  ```xml
+  <lpdf version="1">
+    <!--
+      A one-page letter, the simplest example: text in a column, and a crest that is an image.
+
+
+        assets   declare an image once, with a name and the path of a PNG or JPEG file
+        img      place it by that name, and give it a width: the height follows its proportions
+        layout   a column stacks the lines of the letter, and a row puts the crest beside the letterhead
+    -->
+    <assets>
+      <image name="crest" src="assets/images/crest.png" />
+    </assets>
+
+
+    <document size="Letter">
+      <meta title="Offer of admission" author="Linden Vale University" />
+      <section>
+
+
+        <layout margin="64pt">
+          <column gap="l">
+
+
+            <!-- letterhead: the crest at the left, then a column that fills the rest of the row, each line aligned to its right edge -->
+            <row gap="l" align="center">
+              <img name="crest" width="56pt" />
+              <column gap="xs" width="fill">
+                <text align="right" font-size="xl" bold="true">Linden Vale University</text>
+                <text align="right">Office of Admissions</text>
+                <text align="right">1 College Walk, Linden Vale, NY 12999</text>
+                <text align="right">admissions@lindenvale.example</text>
+              </column>
+            </row>
+
+
+            <text>March 14, 2027</text>
+
+
+            <!-- recipient -->
+            <column gap="xs">
+              <text>Ms. Amara Okafor</text>
+              <text>18 Cedar Road</text>
+              <text>Hartley, NY 12998</text>
+            </column>
+
+
+            <column gap="xs">
+              <text bold="true" font-size="l">Offer of admission: B.S. in Computer Science</text>
+              <text font-size="s">Application reference LV-2027-04817</text>
+            </column>
+
+
+            <!-- body: the gap between paragraphs is the blank line -->
+            <column gap="m">
+              <text>Dear Amara,</text>
+              <text>
+                Congratulations. On behalf of the admissions committee, it is my pleasure to offer you
+                a place in the four-year B.S. in Computer Science program at Linden Vale University.
+                Your application was one of the strongest we read this year.
+              </text>
+              <text>
+                We are also delighted to tell you that you have been awarded the Founders
+                Scholarship, which covers your full tuition for all four years.
+              </text>
+
+
+              <!-- the offer in four lines: a bold label, then the value -->
+              <column gap="xs">
+                <text><span bold="true">Program: </span>B.S. in Computer Science (four years, full time)</text>
+                <text><span bold="true">Starts: </span>August 30, 2027</text>
+                <text><span bold="true">Tuition: </span>Covered in full by the Founders Scholarship</text>
+                <text><span bold="true">Reply by: </span>May 1, 2027</text>
+              </column>
+
+
+              <text>
+                The offer is conditional on your final transcript: you must complete your senior
+                year with a B average or better, including Mathematics. The scholarship continues
+                each year that you remain in good academic standing.
+              </text>
+              <text>
+                To accept, sign in to the applicant portal at
+                <span href="https://apply.lindenvale.example" underline="true">apply.lindenvale.example</span>
+                and choose Accept offer. If you have questions, reply to this letter or write to
+                <span href="mailto:admissions@lindenvale.example" underline="true">admissions@lindenvale.example</span>.
+              </text>
+              <text>We hope to welcome you in August.</text>
+            </column>
+
+
+            <!-- sign-off: a larger gap leaves room to sign -->
+            <column gap="xl">
+              <text>Sincerely,</text>
+              <column gap="xs">
+                <text bold="true">Dr. Helen Marsh</text>
+                <text>Director of Admissions</text>
+              </column>
+            </column>
+
+
+          </column>
+        </layout>
+      </section>
+    </document>
+  </lpdf>
+  ```
+
+* JavaScript
+
+  ```js
+  L.document({ size: PageSize.Letter, assets: { images: [{ name: 'crest', src: 'assets/images/crest.png' }] }, meta: { title: 'Offer of admission', author: 'Linden Vale University' } }, [
+      L.section(NoAttr, [
+          L.layout({ margin: '64pt' }, [
+              L.column({ gap: 'l' }, [
+                  L.row({ gap: 'l', align: BoxAlign.Center }, [
+                      L.img({ name: 'crest', width: '56pt' }),
+                      L.column({ gap: 'xs', width: 'fill' }, [
+                          L.text({ align: TextAlign.Right, fontSize: 'xl', bold: true }, ['Linden Vale University']),
+                          L.text({ align: TextAlign.Right }, ['Office of Admissions']),
+                          L.text({ align: TextAlign.Right }, ['1 College Walk, Linden Vale, NY 12999']),
+                          L.text({ align: TextAlign.Right }, ['admissions@lindenvale.example']),
+                      ]),
+                  ]),
+                  L.text(NoAttr, ['March 14, 2027']),
+                  L.column({ gap: 'xs' }, [
+                      L.text(NoAttr, ['Ms. Amara Okafor']),
+                      L.text(NoAttr, ['18 Cedar Road']),
+                      L.text(NoAttr, ['Hartley, NY 12998']),
+                  ]),
+                  L.column({ gap: 'xs' }, [
+                      L.text({ bold: true, fontSize: 'l' }, ['Offer of admission: B.S. in Computer Science']),
+                      L.text({ fontSize: 's' }, ['Application reference LV-2027-04817']),
+                  ]),
+                  L.column({ gap: 'm' }, [
+                      L.text(NoAttr, ['Dear Amara,']),
+                      L.text(NoAttr, ['Congratulations. On behalf of the admissions committee, it is my pleasure to offer you a place in the four-year B.S. in Computer Science program at Linden Vale University. Your application was one of the strongest we read this year.']),
+                      L.text(NoAttr, ['We are also delighted to tell you that you have been awarded the Founders Scholarship, which covers your full tuition for all four years.']),
+                      L.column({ gap: 'xs' }, [
+                          L.text(NoAttr, [
+                              L.span({ bold: true }, ['Program:']),
+                              ' B.S. in Computer Science (four years, full time)',
+                          ]),
+                          L.text(NoAttr, [
+                              L.span({ bold: true }, ['Starts:']),
+                              ' August 30, 2027',
+                          ]),
+                          L.text(NoAttr, [
+                              L.span({ bold: true }, ['Tuition:']),
+                              ' Covered in full by the Founders Scholarship',
+                          ]),
+                          L.text(NoAttr, [
+                              L.span({ bold: true }, ['Reply by:']),
+                              ' May 1, 2027',
+                          ]),
+                      ]),
+                      L.text(NoAttr, ['The offer is conditional on your final transcript: you must complete your senior year with a B average or better, including Mathematics. The scholarship continues each year that you remain in good academic standing.']),
+                      L.text(NoAttr, [
+                          'To accept, sign in to the applicant portal at ',
+                          L.span({ href: 'https://apply.lindenvale.example', underline: true }, ['apply.lindenvale.example']),
+                          ' and choose Accept offer. If you have questions, reply to this letter or write to ',
+                          L.span({ href: 'mailto:admissions@lindenvale.example', underline: true }, ['admissions@lindenvale.example']),
+                          '.',
+                      ]),
+                      L.text(NoAttr, ['We hope to welcome you in August.']),
+                  ]),
+                  L.column({ gap: 'xl' }, [
+                      L.text(NoAttr, ['Sincerely,']),
+                      L.column({ gap: 'xs' }, [
+                          L.text({ bold: true }, ['Dr. Helen Marsh']),
+                          L.text(NoAttr, ['Director of Admissions']),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
+
+* Python
+
+  ```python
+  L.document(DocumentAttr(size=PageSize.LETTER, assets=DocumentAssets(images=[ImageAttr(name='crest', src='assets/images/crest.png')]), meta=DocumentMeta(title='Offer of admission', author='Linden Vale University')), [
+      L.section(NoAttr, [
+          L.layout(LayoutAttr(margin='64pt'), [
+              L.column(ColumnAttr(gap='l'), [
+                  L.row(RowAttr(gap='l', align=BoxAlign.CENTER), [
+                      L.img(ImgAttr(name='crest', width='56pt')),
+                      L.column(ColumnAttr(gap='xs', width='fill'), [
+                          L.text(TextAttr(align=TextAlign.RIGHT, font_size='xl', bold=True), ['Linden Vale University']),
+                          L.text(TextAttr(align=TextAlign.RIGHT), ['Office of Admissions']),
+                          L.text(TextAttr(align=TextAlign.RIGHT), ['1 College Walk, Linden Vale, NY 12999']),
+                          L.text(TextAttr(align=TextAlign.RIGHT), ['admissions@lindenvale.example'])
+                      ])
+                  ]),
+                  L.text(NoAttr, ['March 14, 2027']),
+                  L.column(ColumnAttr(gap='xs'), [
+                      L.text(NoAttr, ['Ms. Amara Okafor']),
+                      L.text(NoAttr, ['18 Cedar Road']),
+                      L.text(NoAttr, ['Hartley, NY 12998'])
+                  ]),
+                  L.column(ColumnAttr(gap='xs'), [
+                      L.text(TextAttr(bold=True, font_size='l'), ['Offer of admission: B.S. in Computer Science']),
+                      L.text(TextAttr(font_size='s'), ['Application reference LV-2027-04817'])
+                  ]),
+                  L.column(ColumnAttr(gap='m'), [
+                      L.text(NoAttr, ['Dear Amara,']),
+                      L.text(NoAttr, ['Congratulations. On behalf of the admissions committee, it is my pleasure to offer you a place in the four-year B.S. in Computer Science program at Linden Vale University. Your application was one of the strongest we read this year.']),
+                      L.text(NoAttr, ['We are also delighted to tell you that you have been awarded the Founders Scholarship, which covers your full tuition for all four years.']),
+                      L.column(ColumnAttr(gap='xs'), [
+                          L.text(NoAttr, [
+                              L.span(SpanAttr(bold=True), ['Program:']),
+                              ' B.S. in Computer Science (four years, full time)'
+                          ]),
+                          L.text(NoAttr, [
+                              L.span(SpanAttr(bold=True), ['Starts:']),
+                              ' August 30, 2027'
+                          ]),
+                          L.text(NoAttr, [
+                              L.span(SpanAttr(bold=True), ['Tuition:']),
+                              ' Covered in full by the Founders Scholarship'
+                          ]),
+                          L.text(NoAttr, [
+                              L.span(SpanAttr(bold=True), ['Reply by:']),
+                              ' May 1, 2027'
+                          ])
+                      ]),
+                      L.text(NoAttr, ['The offer is conditional on your final transcript: you must complete your senior year with a B average or better, including Mathematics. The scholarship continues each year that you remain in good academic standing.']),
+                      L.text(NoAttr, [
+                          'To accept, sign in to the applicant portal at ',
+                          L.span(SpanAttr(href='https://apply.lindenvale.example', underline=True), ['apply.lindenvale.example']),
+                          ' and choose Accept offer. If you have questions, reply to this letter or write to ',
+                          L.span(SpanAttr(href='mailto:admissions@lindenvale.example', underline=True), ['admissions@lindenvale.example']),
+                          '.'
+                      ]),
+                      L.text(NoAttr, ['We hope to welcome you in August.'])
+                  ]),
+                  L.column(ColumnAttr(gap='xl'), [
+                      L.text(NoAttr, ['Sincerely,']),
+                      L.column(ColumnAttr(gap='xs'), [
+                          L.text(TextAttr(bold=True), ['Dr. Helen Marsh']),
+                          L.text(NoAttr, ['Director of Admissions'])
+                      ])
+                  ])
+              ])
+          ])
+      ])
+  ])
+  ```
+
+* Java
+
+  ```java
+  L.document(new DocumentAttr().size(PageSize.LETTER).assets(new DocumentAssets().images(List.of(new ImageAttr().name("crest").src("assets/images/crest.png")))).meta(new DocumentMeta().title("Offer of admission").author("Linden Vale University")), List.of(
+      L.section(NoAttr, List.of(
+          L.layout(new LayoutAttr().margin("64pt"), List.of(
+              L.column(new ColumnAttr().gap("l"), List.of(
+                  L.row(new RowAttr().gap("l").align(BoxAlign.CENTER), List.of(
+                      L.img(new ImgAttr().name("crest").width("56pt")),
+                      L.column(new ColumnAttr().gap("xs").width("fill"), List.of(
+                          L.text(new TextAttr().align(TextAlign.RIGHT).fontSize("xl").bold(true), List.of("Linden Vale University")),
+                          L.text(new TextAttr().align(TextAlign.RIGHT), List.of("Office of Admissions")),
+                          L.text(new TextAttr().align(TextAlign.RIGHT), List.of("1 College Walk, Linden Vale, NY 12999")),
+                          L.text(new TextAttr().align(TextAlign.RIGHT), List.of("admissions@lindenvale.example"))
+                      ))
+                  )),
+                  L.text(NoAttr, List.of("March 14, 2027")),
+                  L.column(new ColumnAttr().gap("xs"), List.of(
+                      L.text(NoAttr, List.of("Ms. Amara Okafor")),
+                      L.text(NoAttr, List.of("18 Cedar Road")),
+                      L.text(NoAttr, List.of("Hartley, NY 12998"))
+                  )),
+                  L.column(new ColumnAttr().gap("xs"), List.of(
+                      L.text(new TextAttr().bold(true).fontSize("l"), List.of("Offer of admission: B.S. in Computer Science")),
+                      L.text(new TextAttr().fontSize("s"), List.of("Application reference LV-2027-04817"))
+                  )),
+                  L.column(new ColumnAttr().gap("m"), List.of(
+                      L.text(NoAttr, List.of("Dear Amara,")),
+                      L.text(NoAttr, List.of("Congratulations. On behalf of the admissions committee, it is my pleasure to offer you a place in the four-year B.S. in Computer Science program at Linden Vale University. Your application was one of the strongest we read this year.")),
+                      L.text(NoAttr, List.of("We are also delighted to tell you that you have been awarded the Founders Scholarship, which covers your full tuition for all four years.")),
+                      L.column(new ColumnAttr().gap("xs"), List.of(
+                          L.text(NoAttr, List.of(
+                              L.span(new SpanAttr().bold(true), List.of("Program:")),
+                              " B.S. in Computer Science (four years, full time)"
+                          )),
+                          L.text(NoAttr, List.of(
+                              L.span(new SpanAttr().bold(true), List.of("Starts:")),
+                              " August 30, 2027"
+                          )),
+                          L.text(NoAttr, List.of(
+                              L.span(new SpanAttr().bold(true), List.of("Tuition:")),
+                              " Covered in full by the Founders Scholarship"
+                          )),
+                          L.text(NoAttr, List.of(
+                              L.span(new SpanAttr().bold(true), List.of("Reply by:")),
+                              " May 1, 2027"
+                          ))
+                      )),
+                      L.text(NoAttr, List.of("The offer is conditional on your final transcript: you must complete your senior year with a B average or better, including Mathematics. The scholarship continues each year that you remain in good academic standing.")),
+                      L.text(NoAttr, List.of(
+                          "To accept, sign in to the applicant portal at ",
+                          L.span(new SpanAttr().href("https://apply.lindenvale.example").underline(true), List.of("apply.lindenvale.example")),
+                          " and choose Accept offer. If you have questions, reply to this letter or write to ",
+                          L.span(new SpanAttr().href("mailto:admissions@lindenvale.example").underline(true), List.of("admissions@lindenvale.example")),
+                          "."
+                      )),
+                      L.text(NoAttr, List.of("We hope to welcome you in August."))
+                  )),
+                  L.column(new ColumnAttr().gap("xl"), List.of(
+                      L.text(NoAttr, List.of("Sincerely,")),
+                      L.column(new ColumnAttr().gap("xs"), List.of(
+                          L.text(new TextAttr().bold(true), List.of("Dr. Helen Marsh")),
+                          L.text(NoAttr, List.of("Director of Admissions"))
+                      ))
+                  ))
+              ))
+          ))
+      ))
+  ))
+  ```
+
+* C#
+
+  ```csharp
+  L.Document(new() { Size = PageSize.Letter, Assets = new DocumentAssets(Images: [new ImageAttr { Name = "crest", Src = "assets/images/crest.png" }]), Meta = new() { Title = "Offer of admission", Author = "Linden Vale University" } }, [
+      L.Section(NoAttr, [
+          L.Layout(new() { Margin = "64pt" }, [
+              L.Column(new() { Gap = "l" }, [
+                  L.Row(new() { Gap = "l", Align = BoxAlign.Center }, [
+                      L.Img(new() { Name = "crest", Width = "56pt" }),
+                      L.Column(new() { Gap = "xs", Width = "fill" }, [
+                          L.Text(new() { Align = TextAlign.Right, FontSize = "xl", Bold = true }, ["Linden Vale University"]),
+                          L.Text(new() { Align = TextAlign.Right }, ["Office of Admissions"]),
+                          L.Text(new() { Align = TextAlign.Right }, ["1 College Walk, Linden Vale, NY 12999"]),
+                          L.Text(new() { Align = TextAlign.Right }, ["admissions@lindenvale.example"]),
+                      ]),
+                  ]),
+                  L.Text(NoAttr, ["March 14, 2027"]),
+                  L.Column(new() { Gap = "xs" }, [
+                      L.Text(NoAttr, ["Ms. Amara Okafor"]),
+                      L.Text(NoAttr, ["18 Cedar Road"]),
+                      L.Text(NoAttr, ["Hartley, NY 12998"]),
+                  ]),
+                  L.Column(new() { Gap = "xs" }, [
+                      L.Text(new() { Bold = true, FontSize = "l" }, ["Offer of admission: B.S. in Computer Science"]),
+                      L.Text(new() { FontSize = "s" }, ["Application reference LV-2027-04817"]),
+                  ]),
+                  L.Column(new() { Gap = "m" }, [
+                      L.Text(NoAttr, ["Dear Amara,"]),
+                      L.Text(NoAttr, ["Congratulations. On behalf of the admissions committee, it is my pleasure to offer you a place in the four-year B.S. in Computer Science program at Linden Vale University. Your application was one of the strongest we read this year."]),
+                      L.Text(NoAttr, ["We are also delighted to tell you that you have been awarded the Founders Scholarship, which covers your full tuition for all four years."]),
+                      L.Column(new() { Gap = "xs" }, [
+                          L.Text(NoAttr, [
+                              L.Span(new() { Bold = true }, ["Program:"]),
+                              " B.S. in Computer Science (four years, full time)",
+                          ]),
+                          L.Text(NoAttr, [
+                              L.Span(new() { Bold = true }, ["Starts:"]),
+                              " August 30, 2027",
+                          ]),
+                          L.Text(NoAttr, [
+                              L.Span(new() { Bold = true }, ["Tuition:"]),
+                              " Covered in full by the Founders Scholarship",
+                          ]),
+                          L.Text(NoAttr, [
+                              L.Span(new() { Bold = true }, ["Reply by:"]),
+                              " May 1, 2027",
+                          ]),
+                      ]),
+                      L.Text(NoAttr, ["The offer is conditional on your final transcript: you must complete your senior year with a B average or better, including Mathematics. The scholarship continues each year that you remain in good academic standing."]),
+                      L.Text(NoAttr, [
+                          "To accept, sign in to the applicant portal at ",
+                          L.Span(new() { Href = "https://apply.lindenvale.example", Underline = true }, ["apply.lindenvale.example"]),
+                          " and choose Accept offer. If you have questions, reply to this letter or write to ",
+                          L.Span(new() { Href = "mailto:admissions@lindenvale.example", Underline = true }, ["admissions@lindenvale.example"]),
+                          ".",
+                      ]),
+                      L.Text(NoAttr, ["We hope to welcome you in August."]),
+                  ]),
+                  L.Column(new() { Gap = "xl" }, [
+                      L.Text(NoAttr, ["Sincerely,"]),
+                      L.Column(new() { Gap = "xs" }, [
+                          L.Text(new() { Bold = true }, ["Dr. Helen Marsh"]),
+                          L.Text(NoAttr, ["Director of Admissions"]),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
+
+* PHP
+
+  ```php
+  L::document(new DocumentAttr(size: PageSize::Letter, assets: new DocumentAssets(images: [new ImageAttr(name: 'crest', src: 'assets/images/crest.png')]), meta: new DocumentMeta(title: 'Offer of admission', author: 'Linden Vale University')), [
+      L::section(NoAttr, [
+          L::layout(new LayoutAttr(margin: '64pt'), [
+              L::column(new ColumnAttr(gap: 'l'), [
+                  L::row(new RowAttr(gap: 'l', align: BoxAlign::Center), [
+                      L::img(new ImgAttr(name: 'crest', width: '56pt')),
+                      L::column(new ColumnAttr(gap: 'xs', width: 'fill'), [
+                          L::text(new TextAttr(align: TextAlign::Right, fontSize: 'xl', bold: true), ['Linden Vale University']),
+                          L::text(new TextAttr(align: TextAlign::Right), ['Office of Admissions']),
+                          L::text(new TextAttr(align: TextAlign::Right), ['1 College Walk, Linden Vale, NY 12999']),
+                          L::text(new TextAttr(align: TextAlign::Right), ['admissions@lindenvale.example']),
+                      ]),
+                  ]),
+                  L::text(NoAttr, ['March 14, 2027']),
+                  L::column(new ColumnAttr(gap: 'xs'), [
+                      L::text(NoAttr, ['Ms. Amara Okafor']),
+                      L::text(NoAttr, ['18 Cedar Road']),
+                      L::text(NoAttr, ['Hartley, NY 12998']),
+                  ]),
+                  L::column(new ColumnAttr(gap: 'xs'), [
+                      L::text(new TextAttr(bold: true, fontSize: 'l'), ['Offer of admission: B.S. in Computer Science']),
+                      L::text(new TextAttr(fontSize: 's'), ['Application reference LV-2027-04817']),
+                  ]),
+                  L::column(new ColumnAttr(gap: 'm'), [
+                      L::text(NoAttr, ['Dear Amara,']),
+                      L::text(NoAttr, ['Congratulations. On behalf of the admissions committee, it is my pleasure to offer you a place in the four-year B.S. in Computer Science program at Linden Vale University. Your application was one of the strongest we read this year.']),
+                      L::text(NoAttr, ['We are also delighted to tell you that you have been awarded the Founders Scholarship, which covers your full tuition for all four years.']),
+                      L::column(new ColumnAttr(gap: 'xs'), [
+                          L::text(NoAttr, [
+                              L::span(new SpanAttr(bold: true), ['Program:']),
+                              ' B.S. in Computer Science (four years, full time)',
+                          ]),
+                          L::text(NoAttr, [
+                              L::span(new SpanAttr(bold: true), ['Starts:']),
+                              ' August 30, 2027',
+                          ]),
+                          L::text(NoAttr, [
+                              L::span(new SpanAttr(bold: true), ['Tuition:']),
+                              ' Covered in full by the Founders Scholarship',
+                          ]),
+                          L::text(NoAttr, [
+                              L::span(new SpanAttr(bold: true), ['Reply by:']),
+                              ' May 1, 2027',
+                          ]),
+                      ]),
+                      L::text(NoAttr, ['The offer is conditional on your final transcript: you must complete your senior year with a B average or better, including Mathematics. The scholarship continues each year that you remain in good academic standing.']),
+                      L::text(NoAttr, [
+                          'To accept, sign in to the applicant portal at ',
+                          L::span(new SpanAttr(href: 'https://apply.lindenvale.example', underline: true), ['apply.lindenvale.example']),
+                          ' and choose Accept offer. If you have questions, reply to this letter or write to ',
+                          L::span(new SpanAttr(href: 'mailto:admissions@lindenvale.example', underline: true), ['admissions@lindenvale.example']),
+                          '.',
+                      ]),
+                      L::text(NoAttr, ['We hope to welcome you in August.']),
+                  ]),
+                  L::column(new ColumnAttr(gap: 'xl'), [
+                      L::text(NoAttr, ['Sincerely,']),
+                      L::column(new ColumnAttr(gap: 'xs'), [
+                          L::text(new TextAttr(bold: true), ['Dr. Helen Marsh']),
+                          L::text(NoAttr, ['Director of Admissions']),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
+
+# Book
+
+> A pocket book PDF of Alice's Adventures in Wonderland, all twelve chapters with plates. Get the XML and render it from JavaScript, Python, Java, C# or PHP.
+
+A pocket book of all twelve chapters of Alice’s Adventures in Wonderland, with plates and running heads.
+
+[document.xml](/docs/examples/book/document.xml)
+
+[The book, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/book/document.pdf)
+
+## What it shows
+
+```text
+A pocket book, all twelve chapters of Alice's Adventures in Wonderland, 4.25 by 6.875 inches. It is
+generated: build.py turns source/alice.txt into this file, so change the script or the text
+and not the XML. The text is public domain (Lewis Carroll, 1865). What this adds to the brochure:
+
+
+  size           two lengths, in pt, mm or in, for a size with no name: 306pt 495pt is a mass-market paperback
+  one section    the whole book is one, so the page numbers run on from the cover to the last page
+  paginate       paginate="break-before" on a direct child of the layout starts a new page. Each
+                 chapter, and the contents, is such a child, so each begins at the top of a page. On
+                 a box inside another box it is ignored, and paginate="no" keeps a stanza whole
+  headers        the running head, the chapter's number and name, is a layer with a page range:
+                 page="4-9" shows it on those pages and no others. There is one for each chapter, and
+                 none on a chapter's first page, where the plate is. They are layers and not
+                 regions because Lpdf reserves room for every region whose pages it cannot count, on
+                 every page: twelve regions left no room for text. A layer reserves nothing, so the
+                 page's top margin, 56pt, holds the head, with 18pt between its rule and the text
+  footer         a region, the last child of the layout: {page} on every page after the cover
+  type           Crimson Text, a book face, in regular, italic and semibold, embedded from assets/fonts
+                 (SIL Open Font License). The italic is used on the cover only: see the last paragraph
+  layers         the cover is drawn in a layer: a panel, a frame and a pocket watch, from rects, circles and lines
+  plates         each chapter opens with a picture in the top two-thirds of the page: an img inside a
+                 frame 258pt tall, which centres it across and down, and the chapter's title begins
+                 below it, at 66% of the page height, with its text after it. The plates are by Arthur Rackham (1907, public
+                 domain); their sizes are set in points, in the proportions of the originals
+
+
+Where the chapters begin is not something Lpdf can look up, so the page numbers in the contents and the
+ranges of the headers are measured and passed to the script, which last built this with the starts
+3,11,19,27,37,47,58,69,79,90,99,108. After a change to the text, build, render, read where the chapters begin, and build again.
+
+
+The words the author emphasised are set plain, not in italic. A span is placed from the width of the
+text before it, and for an embedded font Lpdf measures every character outside plain ASCII, such as the
+curly quotes and the dash, at one default width. A line with a span after any of them is drawn with the
+span too early or too late, and in a book nearly every line has one. Straight quotes would hide it, and a
+book with straight quotes is worse.
+
+
+The lines are not justified: in this version of Lpdf justification is not applied to an embedded font
+(a core font is justified, but spans inside it are drawn wrongly). Line height is the default, 1.2
+times the size, so the paragraphs are separated by a gap and not by a first-line indent.
+```
+
+## Fonts and images
+
+The document names 15 files, which go in an `assets` folder next to it. In Visual Studio Code, **Lpdf: New Document** puts them there.
+
+* [assets/fonts/CrimsonText-Italic.ttf](/docs/examples/book/assets/fonts/CrimsonText-Italic.ttf)
+* [assets/fonts/CrimsonText-Regular.ttf](/docs/examples/book/assets/fonts/CrimsonText-Regular.ttf)
+* [assets/fonts/CrimsonText-SemiBold.ttf](/docs/examples/book/assets/fonts/CrimsonText-SemiBold.ttf)
+* [assets/images/chapter-01-alice.jpg](/docs/examples/book/assets/images/chapter-01-alice.jpg)
+* [assets/images/chapter-02-pool-of-tears.jpg](/docs/examples/book/assets/images/chapter-02-pool-of-tears.jpg)
+* [assets/images/chapter-03-caucus-race.jpg](/docs/examples/book/assets/images/chapter-03-caucus-race.jpg)
+* [assets/images/chapter-04-white-rabbit.jpg](/docs/examples/book/assets/images/chapter-04-white-rabbit.jpg)
+* [assets/images/chapter-05-caterpillar.jpg](/docs/examples/book/assets/images/chapter-05-caterpillar.jpg)
+* [assets/images/chapter-06-pig-and-pepper.jpg](/docs/examples/book/assets/images/chapter-06-pig-and-pepper.jpg)
+* [assets/images/chapter-07-tea-party.jpg](/docs/examples/book/assets/images/chapter-07-tea-party.jpg)
+* [assets/images/chapter-08-croquet-ground.jpg](/docs/examples/book/assets/images/chapter-08-croquet-ground.jpg)
+* [assets/images/chapter-09-mock-turtle-story.jpg](/docs/examples/book/assets/images/chapter-09-mock-turtle-story.jpg)
+* [assets/images/chapter-10-lobster-quadrille.jpg](/docs/examples/book/assets/images/chapter-10-lobster-quadrille.jpg)
+* [assets/images/chapter-11-trial.jpg](/docs/examples/book/assets/images/chapter-11-trial.jpg)
+* [assets/images/chapter-12-evidence.jpg](/docs/examples/book/assets/images/chapter-12-evidence.jpg)
+
+## The document
+
+The document is 1,289 lines, so it is not repeated here. Download it above to read it beside the PDF it makes.
+
+# Brochure
+
+> A landscape brochure PDF where layers are the design, with embedded fonts and a QR code. Get the XML and render it from JavaScript, Python, Java, C# or PHP.
+
+A two-page A4 landscape brochure where the layers are the design, with embedded fonts and a QR code.
+
+[document.xml](/docs/examples/brochure/document.xml)
+
+[The brochure, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/brochure/document.pdf)
+
+## What it shows
+
+```text
+A brochure for a private investment firm, two A4 landscape pages: a cover and an inside page. The
+firm, its companies and its figures are invented, and it is a sample, not an offer of anything. This
+is the example where the layers are the design and the layout sits on top of it. What this adds to
+the contract:
+
+
+  fonts          two files, a display serif and a text sans, embedded: <font src> in <assets>, then
+                 font="display" or font="text". They are in assets/fonts, with notes on their licences
+                 (SIL Open Font License). Each has one weight, so the hierarchy is size and colour
+  layers         the cover is a green panel, soft circles and rising bars drawn behind the text, and
+                 the text is placed over them. The layout does not know the shapes are there: the
+                 coordinates and the widths are agreed by hand
+  layers         one layer for each opacity: the panel is solid, the circles are at 0.14 and the bars
+                 at 0.6. Opacity is set on a layer, and a shape with an opacity of its own is an error
+  path           the curve over the bars: M and C, in points from the top left of the page
+  sections       each section has a layout of its own, and the margin is the layout's: the cover's is
+                 0pt so its panels reach the edge, and the inside page's is 36pt
+  justify        justify="between" on a column spreads its parts from top to bottom of its height
+  barcode        a QR code, dark on light so that it scans on the dark band
+  pdfx           written for a commercial printer, as PDF/X-4: <output pdfx="4" profile="press">,
+                 with the printer's profile declared in <assets> (a FOGRA39 one, in assets/profiles).
+                 The render needs created_on, the date the file carries, and every text an embedded font
+  bleed          bleed="3mm" on the document: each page reaches 3mm past its trim edge, the sand
+                 background fills it, and the cover's panel, drawn from x=-9pt, runs off the edge
+  cmyk           brass is a process color, cmyk(), as the printer separates it; the greens and the
+                 sand are hex, which the file ties to sRGB, as it does the chart, an RGB image
+  link           the address on the cover is a link: a PDF/X file prints its text and leaves out
+                 what makes it clickable
+
+
+All the text is in the layout. A text-at in a layer is one line unless it has a width and
+max-lines, which wrap it. A layer can also be turned with transform, as the contract's watermark
+is; nothing is rotated here.
+```
+
+## Fonts and images
+
+The document names 4 files, which go in an `assets` folder next to it. In Visual Studio Code, **Lpdf: New Document** puts them there.
+
+* [assets/fonts/Montserrat-Regular.ttf](/docs/examples/brochure/assets/fonts/Montserrat-Regular.ttf)
+* [assets/fonts/Radley-Regular.ttf](/docs/examples/brochure/assets/fonts/Radley-Regular.ttf)
+* [assets/images/committed-capital.png](/docs/examples/brochure/assets/images/committed-capital.png)
+* [assets/profiles/FOGRA39L_coated.icc](/docs/examples/brochure/assets/profiles/FOGRA39L_coated.icc)
+
+## The document
+
+The document is 369 lines, so it is not repeated here. Download it above to read it beside the PDF it makes.
+
+# Installment contract
+
+> An installment contract PDF: boxed forms, leader lines and a rotated SAMPLE watermark. Get the XML and render it from JavaScript, Python, Java, C# or PHP.
+
+A four-page retail installment contract: boxed forms, leader lines and a rotated SAMPLE watermark.
+
+[document.xml](/docs/examples/installment-contract/document.xml)
+
+[The installment contract, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/installment-contract/document.pdf)
+
+## What it shows
+
+```text
+A retail installment contract, the kind a dealer signs with a buyer and sells on to a lender: four US Letter
+pages, laid out as such forms are. The seller, the buyers, the lender, the vehicle and the figures are invented,
+and the terms are written for this demonstration, so it is not a form to use. The boxed headings and the wording
+under them in the disclosure statement, and the notice about holders, are the ones federal rules give. What this
+adds to the brochure:
+
+
+  tokens           the size scale is small (xs is 7.5pt, s is 8.5pt, m is 10pt) so a page can hold a form. The size
+                   is set once, on the column that holds a page, and every text inside inherits it
+  table            the parties are a table of boxed cells; the five boxes of the disclosure are cells of one row,
+                   the first two with a heavier border; the itemization is a table whose rows hold a label, a
+                   dollar sign and a box for the amount
+  leaders          a label followed by a divider with width="fill" in a row fills the line, as a row of dots does
+                   on paper. The same row with a label in front of the divider is how a blank to sign is drawn
+  typed entries    what is filled in is in a Courier font and a blue, as on a completed form, so the form and
+                   what is written on it are told apart
+  check boxes      a column 7pt square with a border, and a background when it is ticked
+  paginate         paginate="break-before" on a page's column starts the page at the top of a new one
+  layers           the watermark, the initials boxes and the page number are in layers, with a page range:
+                   a region would reserve its space on every page, and these sit in the margins. The page
+                   number is one layer on each page: {page} and {pages} in a text-at stand for the page it is
+                   drawn on and the number of pages
+  transform        transform="rotate(-35 306 396)" on the watermark layer turns it about the middle of the page.
+                   The angle is in degrees, anticlockwise when negative; the two numbers after it are the pivot
+
+
+The figures follow from the itemization: the amount financed is the unpaid balance of the cash price (the cash
+price less the total down payment), plus the documentary fee, plus the amounts paid to others. The payment is the
+level monthly payment for that amount at the annual percentage rate over the term. The finance charge is the
+total of payments less the amount financed, and the total sale price is the total of payments plus the total down
+payment.
+```
+
+## The document
+
+The document is 1,123 lines, so it is not repeated here. Download it above to read it beside the PDF it makes.
+
+# Invoice
+
+> An invoice PDF filled from JSON: a repeating table, totals, a QR code and page numbers. Get the XML and render it from JavaScript, Python, Java, C# or PHP.
+
+A two-page invoice filled from JSON: a repeating table, totals, a QR code, and page numbers.
+
+[document.xml](/docs/examples/invoice/document.xml) · [document.json](/docs/examples/invoice/document.json)
+
+[The invoice, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/invoice/document.pdf)
+
+## What it shows
+
+```text
+An invoice whose values come from data: the document.json file next to this one. The preview
+reads it too, and updates when you save either file. What this adds to the résumé:
+
+
+  data-value="customer.name"   replaces the text with that value
+  data-source="items"          repeats the element once for each item of a list
+  data-if="notes"              shows the element only when the value is there
+  data-if-not="invoice.paid"   shows the element only when it is not
+
+
+The text inside an element is what shows without data. Lpdf places each value as it is, so
+format numbers and dates in the JSON, or in the code that writes it.
+
+
+  table    columns sized by fr, a header row that repeats on every page, a row per item
+  layer    drawn at fixed places on the page, here behind the layout: a colored band on every
+           page and a logo made of two shapes on the first. Change "paid" to true in the JSON
+           and look at the bottom
+  barcode  a QR code, here a link to pay online. Its width is set in points, and it is as high
+  region   text pinned to the bottom of every page, outside the flow: the invoice number and
+           "Page 1 of 2". {page} and {pages} become the page number and the page count
+```
+
+## The document
+
+```xml
+<lpdf version="1">
+  <!--
+    An invoice whose values come from data: the document.json file next to this one. The preview
+    reads it too, and updates when you save either file. What this adds to the résumé:
+
+
+      data-value="customer.name"   replaces the text with that value
+      data-source="items"          repeats the element once for each item of a list
+      data-if="notes"              shows the element only when the value is there
+      data-if-not="invoice.paid"   shows the element only when it is not
+
+
+    The text inside an element is what shows without data. Lpdf places each value as it is, so
+    format numbers and dates in the JSON, or in the code that writes it.
+
+
+      table    columns sized by fr, a header row that repeats on every page, a row per item
+      layer    drawn at fixed places on the page, here behind the layout: a colored band on every
+               page and a logo made of two shapes on the first. Change "paid" to true in the JSON
+               and look at the bottom
+      barcode  a QR code, here a link to pay online. Its width is set in points, and it is as high
+      region   text pinned to the bottom of every page, outside the flow: the invoice number and
+               "Page 1 of 2". {page} and {pages} become the page number and the page count
+  -->
+  <!-- two shades of navy: primary for shapes and large type, primary-dark for the table header
+       and the total. White on primary is 11 to 1 and on primary-dark 15 to 1, and text-muted
+       keeps 4.5 to 1 even on the accent stripe -->
+  <tokens>
+    <colors>
+      <color name="primary"      value="#1f3b63" />
+      <color name="primary-dark" value="#14284a" />
+      <color name="surface"      value="#ffffff" />
+      <color name="accent"       value="#eef2f7" />
+      <color name="text-muted"   value="#5b6676" />
+      <color name="rule"         value="#d9e0e9" />
+    </colors>
+  </tokens>
+
+
+  <document size="Letter">
+    <meta title="Invoice" subject="Invoice" author="Brightwork Studio" />
+    <section background="surface">
+
+
+      <!-- behind the layout, so it is written first. Coordinates are in points from the top left
+           of the page, not of the margin, and each shape is one line -->
+      <layer page="each">
+        <rect anchor="top-left" width="612pt" height="12pt" fill="primary" />
+        <rect anchor="bottom-left" width="612pt" height="6pt" fill="primary" />
+      </layer>
+      <layer page="first">
+        <rect x="48pt" y="40pt" width="30pt" height="30pt" radius="8pt" fill="primary" />
+        <circle x="56pt" y="48pt" r="7pt" fill="surface" />
+      </layer>
+
+
+      <layout margin="48pt">
+        <column gap="l"  justify="between">
+
+
+          <column gap="l">
+
+
+            <!-- header: the seller beside the logo, and the invoice number -->
+            <row gap="m" align="start">
+              <column width="fill" gap="xs" padding="0pt 0pt 0pt 42pt">
+                <text font-size="xl" bold="true" color="primary" data-value="seller.name">Brightwork Studio</text>
+                <text font-size="s" color="text-muted" data-value="seller.street">412 Harbor Street, Suite 3</text>
+                <text font-size="s" color="text-muted" data-value="seller.city">Portland, ME 04101</text>
+                <text font-size="s" color="text-muted" data-value="seller.email">billing@brightwork.example</text>
+              </column>
+              <column gap="xs" align="end">
+                <text font-size="xxl" bold="true" color="primary">INVOICE</text>
+                <text font-size="s" color="text-muted" data-value="invoice.number">INV-1042</text>
+              </column>
+            </row>
+
+
+            <divider color="rule" thickness="xs" />
+
+
+            <!-- who pays it, and when -->
+            <row justify="between" gap="l" align="start">
+              <column gap="xs">
+                <text font-size="s" bold="true" color="text-muted">BILL TO</text>
+                <text bold="true" data-value="customer.name">Harbor &amp; Pine Co.</text>
+                <text font-size="s" color="text-muted" data-value="customer.street">88 Market Square</text>
+                <text font-size="s" color="text-muted" data-value="customer.city">Burlington, VT 05401</text>
+                <text font-size="s" color="text-muted" data-value="customer.email">accounts@harborpine.example</text>
+              </column>
+              <column gap="xs" align="end">
+                <row gap="m" align="center">
+                  <text width="fill" font-size="s" color="text-muted">Issue date</text>
+                  <text font-size="s" data-value="invoice.issued">March 1, 2027</text>
+                </row>
+                <row gap="m" align="center">
+                  <text width="fill" font-size="s" color="text-muted">Due date</text>
+                  <text font-size="s" bold="true" data-value="invoice.due">March 31, 2027</text>
+                </row>
+                <row gap="m" align="center">
+                  <text width="fill" font-size="s" color="text-muted">Payment terms</text>
+                  <text font-size="s" data-value="invoice.terms">Net 30</text>
+                </row>
+              </column>
+            </row>
+
+
+            <!-- the line items: the header row stays as written, the row repeats for each item.
+                 Padding goes on the cells (td); on the table it would pad the whole table -->
+            <table cols="5fr 1fr 2fr 2fr" stripe="accent">
+              <thead background="primary-dark">
+                <td padding="s"><text font-size="s" bold="true" color="surface">Description</text></td>
+                <td padding="s"><text font-size="s" bold="true" color="surface" align="right">Qty</text></td>
+                <td padding="s"><text font-size="s" bold="true" color="surface" align="right">Unit price</text></td>
+                <td padding="s"><text font-size="s" bold="true" color="surface" align="right">Amount</text></td>
+              </thead>
+              <tr data-source="items">
+                <td padding="s">
+                  <column gap="xs">
+                    <text data-value="description">Brand identity package</text>
+                    <text font-size="s" color="text-muted" data-value="detail">Logo, color palette, type system</text>
+                  </column>
+                </td>
+                <td padding="s"><text align="right" data-value="quantity">1</text></td>
+                <td padding="s"><text align="right" data-value="unitPrice">$3,200.00</text></td>
+                <td padding="s"><text align="right" bold="true" data-value="amount">$3,200.00</text></td>
+              </tr>
+            </table>
+
+
+            <!-- totals, at the right edge -->
+            <row justify="end">
+              <column gap="xs" width="220pt">
+                <row gap="m" align="center">
+                  <text width="fill" font-size="s" color="text-muted">Subtotal</text>
+                  <text font-size="s" align="right" data-value="subtotal">$9,130.00</text>
+                </row>
+                <row gap="m" align="center">
+                  <text width="fill" font-size="s" color="text-muted" data-value="tax.label">Sales tax (8%)</text>
+                  <text font-size="s" align="right" data-value="tax.amount">$730.40</text>
+                </row>
+                <divider color="rule" thickness="xs" />
+                <row gap="m" align="center">
+                  <text width="fill" font-size="l" bold="true">Total due</text>
+                  <text font-size="l" bold="true" color="primary-dark" align="right" data-value="total">$9,860.40</text>
+                </row>
+              </column>
+            </row>
+
+
+          </column>
+
+
+          <!-- the foot of the page: how to pay, and one of two notes depending on "paid" -->
+          <column gap="m">
+            <divider color="rule" thickness="xs" />
+            <!-- how to pay, with a QR code at the right edge: the first child has width="fill", so it
+                 takes what the row leaves and the others keep their size. The code is the same on every invoice,
+                 because data-value changes text and nothing else, so it cannot carry the number -->
+            <row gap="m" align="center">
+              <column width="fill" gap="xs">
+                <text font-size="s" bold="true">Payment instructions</text>
+                <text font-size="s" color="text-muted" data-value="payment">ACH to Casco Federal Credit Union, routing 011000015, account 4400198273, reference INV-1042</text>
+                <text font-size="s" color="text-muted">Or scan the code to pay by card.</text>
+              </column>
+              <barcode type="qr" data="https://pay.brightwork.example" width="64pt" color="primary-dark" background="surface" />
+            </row>
+
+
+            <frame data-if="invoice.paid" background="accent" padding="s" radius="s">
+              <text bold="true" color="primary-dark" align="center">Paid in full. Thank you.</text>
+            </frame>
+            <frame data-if-not="invoice.paid" background="accent" padding="s" radius="s">
+              <text color="primary-dark" align="center">Not yet paid. See the due date above.</text>
+            </frame>
+
+
+            <text font-size="s" color="text-muted" data-if="notes" data-value="notes">Thank you for your business.</text>
+          </column>
+
+
+        </column>
+
+
+        <!-- the footer: every page. It is last in the layout, so it is the footer. {page} and {pages}
+             become the page number and the page count -->
+        <region pin="bottom" page="each">
+          <column gap="xs">
+            <divider color="rule" thickness="xs" />
+            <row align="center">
+              <text width="fill" font-size="s" color="text-muted" data-value="invoice.number">INV-1042</text>
+              <text font-size="s" color="text-muted" align="right">Page {page} of {pages}</text>
+            </row>
+          </column>
+        </region>
+
+
+      </layout>
+    </section>
+  </document>
+</lpdf>
+```
+
+## The data
+
+```json
+{
+  "seller": {
+    "name": "Brightwork Studio",
+    "street": "412 Harbor Street, Suite 3",
+    "city": "Portland, ME 04101",
+    "email": "billing@brightwork.example"
+  },
+  "customer": {
+    "name": "Harbor & Pine Co.",
+    "street": "88 Market Square",
+    "city": "Burlington, VT 05401",
+    "email": "accounts@harborpine.example"
+  },
+  "invoice": {
+    "number": "INV-1042",
+    "issued": "March 1, 2027",
+    "due": "March 31, 2027",
+    "terms": "Net 30",
+    "paid": false
+  },
+  "items": [
+    {
+      "description": "Brand identity package",
+      "detail": "Logo, color palette, type system",
+      "quantity": "1",
+      "unitPrice": "$3,200.00",
+      "amount": "$3,200.00"
+    },
+    {
+      "description": "Brand guidelines",
+      "detail": "Twenty-four page usage manual",
+      "quantity": "1",
+      "unitPrice": "$1,400.00",
+      "amount": "$1,400.00"
+    },
+    {
+      "description": "Stationery design",
+      "detail": "Letterhead, business card, envelope",
+      "quantity": "1",
+      "unitPrice": "$850.00",
+      "amount": "$850.00"
+    },
+    {
+      "description": "Website discovery",
+      "detail": "Workshops, sitemap, content audit",
+      "quantity": "1",
+      "unitPrice": "$1,800.00",
+      "amount": "$1,800.00"
+    },
+    {
+      "description": "Website design",
+      "detail": "Five page templates, desktop and mobile",
+      "quantity": "1",
+      "unitPrice": "$4,500.00",
+      "amount": "$4,500.00"
+    },
+    {
+      "description": "Website build",
+      "detail": "Responsive front end, content-managed",
+      "quantity": "1",
+      "unitPrice": "$5,200.00",
+      "amount": "$5,200.00"
+    },
+    {
+      "description": "Content migration",
+      "detail": "Per page, existing copy moved and formatted",
+      "quantity": "40",
+      "unitPrice": "$35.00",
+      "amount": "$1,400.00"
+    },
+    {
+      "description": "Copywriting",
+      "detail": "Hourly, billed as delivered",
+      "quantity": "24",
+      "unitPrice": "$95.00",
+      "amount": "$2,280.00"
+    },
+    {
+      "description": "Photography direction",
+      "detail": "Half-day shoot, twelve edited images",
+      "quantity": "1",
+      "unitPrice": "$1,200.00",
+      "amount": "$1,200.00"
+    },
+    {
+      "description": "Icon set",
+      "detail": "Custom icons, delivered as SVG",
+      "quantity": "24",
+      "unitPrice": "$45.00",
+      "amount": "$1,080.00"
+    },
+    {
+      "description": "Social media templates",
+      "detail": "Six layouts in two formats",
+      "quantity": "6",
+      "unitPrice": "$120.00",
+      "amount": "$720.00"
+    },
+    {
+      "description": "SEO setup",
+      "detail": "Metadata, sitemap, redirects",
+      "quantity": "1",
+      "unitPrice": "$650.00",
+      "amount": "$650.00"
+    },
+    {
+      "description": "Analytics setup",
+      "detail": "Tracking, goals, monthly report template",
+      "quantity": "1",
+      "unitPrice": "$400.00",
+      "amount": "$400.00"
+    },
+    {
+      "description": "Accessibility review",
+      "detail": "WCAG AA audit and fixes",
+      "quantity": "1",
+      "unitPrice": "$900.00",
+      "amount": "$900.00"
+    },
+    {
+      "description": "Staff training",
+      "detail": "Two sessions, recorded",
+      "quantity": "2",
+      "unitPrice": "$150.00",
+      "amount": "$300.00"
+    },
+    {
+      "description": "Project management",
+      "detail": "Hourly, across all work above",
+      "quantity": "18",
+      "unitPrice": "$85.00",
+      "amount": "$1,530.00"
+    },
+    {
+      "description": "Domain and SSL setup",
+      "detail": "Registration, certificates, DNS",
+      "quantity": "1",
+      "unitPrice": "$120.00",
+      "amount": "$120.00"
+    },
+    {
+      "description": "Launch support",
+      "detail": "Two weeks of fixes after go-live",
+      "quantity": "1",
+      "unitPrice": "$600.00",
+      "amount": "$600.00"
+    },
+    {
+      "description": "Hosting and maintenance",
+      "detail": "Twelve months, monthly rate",
+      "quantity": "12",
+      "unitPrice": "$40.00",
+      "amount": "$480.00"
+    },
+    {
+      "description": "Priority support",
+      "detail": "Twelve months, four hours a month",
+      "quantity": "12",
+      "unitPrice": "$60.00",
+      "amount": "$720.00"
+    }
+  ],
+  "subtotal": "$29,330.00",
+  "tax": { "label": "Sales tax (8%)", "amount": "$2,346.40" },
+  "total": "$31,676.40",
+  "payment": "ACH to Casco Federal Credit Union, routing 011000015, account 4400198273, reference INV-1042",
+  "notes": "Thank you for your business. A late fee of 1.5% a month applies after the due date."
+}
+```
+
+# Report
+
+> A data-driven report PDF on data centers: tables across pages, charts and a world map. Get the XML and render it from JavaScript, Python, Java, C# or PHP.
+
+A data-driven report on data centers: tables across pages, charts, and a Tabloid world map.
+
+[document.xml](/docs/examples/report/document.xml) · [document.json](/docs/examples/report/document.json)
+
+[The report, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/report/document.pdf)
+
+## What it shows
+
+```text
+A report on where the world's data centers are, in two kinds: the cloud regions of Amazon,
+Microsoft and Google, and the AI campuses built since 2024. The figures, the tables and the
+sentences about them come from document.json, as in the invoice. What this adds:
+
+
+  pagination   nothing here says where a page ends. Content flows, a row or an image moves to
+               the next page whole, and the table header repeats at the top of each page
+  images       declare them in <assets>, place them with <img>. Their size is yours to set
+  region       text pinned to the top or bottom of every page, outside the flow. The one
+               written first is the header, the one written last is the footer
+  page scope   page="each", "first" or "2-last" says which pages a region or a layer
+               is on. {page} and {pages} become the page number and the page count. Pages
+               count on from one section to the next, so the count takes in the map
+  sections     each section sets its own page. The last one here is Tabloid, landscape, and
+               holds only layers: a world map drawn as paths, with a marker for each site
+  paginate     paginate="no" on a box keeps it whole: a heading column moves to the next page
+               with its paragraph instead of stranding the heading. It is set on each section
+               of text here, and the tables are left to split, their header repeating
+
+
+The prose is written for this data. Change the data and the sentences stay as they are, but
+check where the pages break when the content changes. The map is generated from the same
+data: its land outlines are Natural Earth and its markers sit at town or metro level, so do
+not edit it by hand.
+```
+
+## Fonts and images
+
+The document names 2 files, which go in an `assets` folder next to it. In Visual Studio Code, **Lpdf: New Document** puts them there.
+
+* [assets/ai-campuses-by-power.png](/docs/examples/report/assets/ai-campuses-by-power.png)
+* [assets/cloud-regions-by-area.png](/docs/examples/report/assets/cloud-regions-by-area.png)
+
+## The document
+
+The document is 838 lines, so it is not repeated here. Download it above to read it beside the PDF it makes.
+
+# Résumé
+
+> A one-page résumé PDF: colours and sizes named once as tokens, two columns and wrapping tags. Get the XML and render it in JavaScript, Python, Java, C# or PHP.
+
+A one-page résumé: colours and sizes named once as tokens, two columns, wrapping tags.
+
+[document.xml](/docs/examples/resume/document.xml)
+
+[The résumé, in the PDF viewer](/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/resume/document.pdf)
+
+## What it shows
+
+```text
+A one-page résumé. What this adds to the letter:
+
+
+  tokens   name a colour or a size once, use the name everywhere. Change a <color> below
+           and the whole page follows. Sizes work the same way: gap="m" and font-size="s"
+           each read their own scale, so m is a different number for a gap and for a font
+  assets   declare the fonts you use, then pick one with font="..."
+  layout   a row also puts two columns side by side, a label beside a value, or tags that
+           wrap onto new lines; grid makes equal columns
+```
+
+## The document
+
+* XML
+
+  ```xml
+  <lpdf version="1">
+    <!--
+      A one-page résumé. What this adds to the letter:
+
+
+        tokens   name a colour or a size once, use the name everywhere. Change a <color> below
+                 and the whole page follows. Sizes work the same way: gap="m" and font-size="s"
+                 each read their own scale, so m is a different number for a gap and for a font
+        assets   declare the fonts you use, then pick one with font="..."
+        layout   a row also puts two columns side by side, a label beside a value, or tags that
+                 wrap onto new lines; grid makes equal columns
+    -->
+    <assets>
+      <!-- a serif for headings against a sans-serif for text; these two are built into every PDF.
+           To use your own font, declare it here: <font name="brand" src="fonts/Brand.ttf" /> -->
+      <font name="body"    core="Helvetica" />
+      <font name="heading" core="Times-Bold" />
+    </assets>
+
+
+    <tokens>
+      <colors>
+        <color name="primary"    value="#0f766e" />
+        <color name="surface"    value="#ffffff" />
+        <color name="surface-alt" value="#f0f5f4" />
+        <color name="text-muted" value="#5f6b6a" />
+        <color name="rule"       value="#cfdcda" />
+      </colors>
+      <space xs="2pt" s="5pt" m="9pt" l="16pt" xl="24pt" xxl="36pt" />
+      <text-size xs="7.5pt" s="9pt" m="10.5pt" l="14pt" xl="24pt" xxl="30pt" />
+    </tokens>
+
+
+    <document size="Letter" font="body">
+      <meta title="Résumé: Jordan Ellis" author="Jordan Ellis" />
+      <section background="surface">
+        <layout margin="0pt">
+          <row gap="0pt" height="full">
+
+
+            <!-- sidebar: its own background, as tall as the page -->
+            <column width="190pt" height="full" padding="l" gap="l" background="surface-alt">
+
+
+              <column gap="xs">
+                <text font="heading" font-size="xl" color="primary">Jordan Ellis</text>
+                <text font-size="s" color="text-muted">Senior Software Engineer</text>
+              </column>
+
+
+              <divider color="rule" thickness="xs" />
+
+
+              <column gap="s">
+                <text font="heading" font-size="m">Contact</text>
+                <text font-size="s" color="text-muted">jordan.ellis@example.com</text>
+                <text font-size="s" color="text-muted">+1 555 0142</text>
+                <text font-size="s" color="text-muted">Portland, OR</text>
+                <text font-size="s" color="text-muted">github.com/jordan-ellis</text>
+              </column>
+
+
+              <divider color="rule" thickness="xs" />
+
+
+              <!-- a row wraps its children onto new lines, like words in a paragraph -->
+              <column gap="s">
+                <text font="heading" font-size="m">Skills</text>
+                <row gap="s">
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">Rust</text></frame>
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">TypeScript</text></frame>
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">WebAssembly</text></frame>
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">PostgreSQL</text></frame>
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">Kubernetes</text></frame>
+                  <frame padding="s" border="xs primary" radius="s"><text font-size="xs" color="primary">Go</text></frame>
+                </row>
+              </column>
+
+
+              <divider color="rule" thickness="xs" />
+
+
+              <column gap="s">
+                <text font="heading" font-size="m">Education</text>
+                <column gap="xs">
+                  <text font-size="s" bold="true">B.S. Computer Science</text>
+                  <text font-size="s" color="text-muted">Oregon State University, 2014</text>
+                </column>
+              </column>
+
+
+              <divider color="rule" thickness="xs" />
+
+
+              <column gap="s">
+                <text font="heading" font-size="m">Languages</text>
+                <text font-size="s" color="text-muted">English (native)</text>
+                <text font-size="s" color="text-muted">Spanish (professional)</text>
+              </column>
+
+
+            </column>
+
+
+            <!-- main column -->
+            <column width="fill" padding="xl" gap="l" height="fill">
+
+
+              <column gap="s">
+                <text font="heading" font-size="l" color="primary">Profile</text>
+                <divider color="primary" thickness="xs" />
+                <text font-size="m">
+                  Software engineer with ten years of experience building fast, reliable systems.
+                  I like small teams, clear interfaces and code that is easy to delete.
+                </text>
+              </column>
+
+
+              <!-- a grid makes equal columns: three figures, one per cell -->
+              <grid cols="3" gap="m">
+                <column gap="xs">
+                  <text font="heading" font-size="xl" color="primary">10 yrs</text>
+                  <text font-size="s" color="text-muted">in production systems</text>
+                </column>
+                <column gap="xs">
+                  <text font="heading" font-size="xl" color="primary">50M</text>
+                  <text font-size="s" color="text-muted">events a day, one pipeline</text>
+                </column>
+                <column gap="xs">
+                  <text font="heading" font-size="xl" color="primary">-40%</text>
+                  <text font-size="s" color="text-muted">p99 latency after the rewrite</text>
+                </column>
+              </grid>
+
+
+              <column gap="m">
+                <text font="heading" font-size="l" color="primary">Experience</text>
+                <divider color="primary" thickness="xs" />
+                <column gap="l">
+
+
+                <!-- width="fill": the first child takes the space, the others sit at the right edge.
+                     A bullet is a row too: a narrow marker, then text that fills the rest -->
+                <column gap="s">
+                  <row gap="m" align="center">
+                    <text width="fill" bold="true">Staff Engineer, Northwind Data</text>
+                    <text font-size="s" color="text-muted">2021 to present</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Led the design of a streaming pipeline that handles fifty million events a day.</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Cut p99 latency by forty percent with a custom allocator and lock-free queues.</text>
+                  </row>
+                </column>
+
+
+                <column gap="s">
+                  <row gap="m" align="center">
+                    <text width="fill" bold="true">Senior Engineer, Brightside Labs</text>
+                    <text font-size="s" color="text-muted">2017 to 2021</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Built a multi-tenant platform that serves eight thousand customers.</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Moved a monolith to services and cut deploys from forty-five minutes to three.</text>
+                  </row>
+                </column>
+
+
+                <column gap="s">
+                  <row gap="m" align="center">
+                    <text width="fill" bold="true">Software Engineer, Orion Systems</text>
+                    <text font-size="s" color="text-muted">2014 to 2017</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Wrote firmware for IoT sensors in C and Rust.</text>
+                  </row>
+                  <row gap="s">
+                    <text width="8pt" color="primary">•</text>
+                    <text width="fill">Shipped the cloud SDKs that three enterprise customers adopted in the first year.</text>
+                  </row>
+                </column>
+                </column>
+              </column>
+
+
+              <!-- cards: a grid of boxes, each a column with its own background and border -->
+              <column gap="m">
+                <text font="heading" font-size="l" color="primary">Selected projects</text>
+                <divider color="primary" thickness="xs" />
+                <grid cols="2" gap="m">
+                  <column gap="xs" padding="m" background="surface-alt" radius="s">
+                    <text bold="true">tinyqueue</text>
+                    <text font-size="s" color="text-muted">A lock-free queue for Rust, used by four open-source projects.</text>
+                  </column>
+                  <column gap="xs" padding="m" background="surface-alt" radius="s">
+                    <text bold="true">pgwatch</text>
+                    <text font-size="s" color="text-muted">A small tool that explains slow PostgreSQL queries in plain words.</text>
+                  </column>
+                  <column gap="xs" padding="m" background="surface-alt" radius="s">
+                    <text bold="true">Edge cache talk</text>
+                    <text font-size="s" color="text-muted">Gave a conference talk on tail latency and what causes it.</text>
+                  </column>
+                  <column gap="xs" padding="m" background="surface-alt" radius="s">
+                    <text bold="true">Mentoring</text>
+                    <text font-size="s" color="text-muted">Mentor in a program that places career changers in engineering roles.</text>
+                  </column>
+                </grid>
+              </column>
+
+
+            </column>
+
+
+          </row>
+        </layout>
+      </section>
+    </document>
+  </lpdf>
+  ```
+
+* JavaScript
+
+  ```js
+  L.document({ size: PageSize.Letter, font: 'body', assets: { fonts: [{ name: 'body', core: BuiltinFont.Helvetica }, { name: 'heading', core: BuiltinFont.TimesBold }] }, tokens: { colors: { primary: '#0f766e', surface: '#ffffff', 'surface-alt': '#f0f5f4', 'text-muted': '#5f6b6a', rule: '#cfdcda' }, space: { xs: '2pt', s: '5pt', m: '9pt', l: '16pt', xl: '24pt', xxl: '36pt' }, textSize: { xs: '7.5pt', s: '9pt', m: '10.5pt', l: '14pt', xl: '24pt', xxl: '30pt' } }, meta: { title: 'Résumé: Jordan Ellis', author: 'Jordan Ellis' } }, [
+      L.section({ background: 'surface' }, [
+          L.layout({ margin: '0pt' }, [
+              L.row({ gap: '0pt', height: 'full' }, [
+                  L.column({ width: '190pt', height: 'full', padding: 'l', gap: 'l', background: 'surface-alt' }, [
+                      L.column({ gap: 'xs' }, [
+                          L.text({ font: 'heading', fontSize: 'xl', color: 'primary' }, ['Jordan Ellis']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['Senior Software Engineer']),
+                      ]),
+                      L.divider({ color: 'rule', thickness: 'xs' }),
+                      L.column({ gap: 's' }, [
+                          L.text({ font: 'heading', fontSize: 'm' }, ['Contact']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['jordan.ellis@example.com']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['+1 555 0142']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['Portland, OR']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['github.com/jordan-ellis']),
+                      ]),
+                      L.divider({ color: 'rule', thickness: 'xs' }),
+                      L.column({ gap: 's' }, [
+                          L.text({ font: 'heading', fontSize: 'm' }, ['Skills']),
+                          L.row({ gap: 's' }, [
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['Rust']),
+                              ]),
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['TypeScript']),
+                              ]),
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['WebAssembly']),
+                              ]),
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['PostgreSQL']),
+                              ]),
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['Kubernetes']),
+                              ]),
+                              L.frame({ padding: 's', border: 'xs primary', radius: 's' }, [
+                                  L.text({ fontSize: 'xs', color: 'primary' }, ['Go']),
+                              ]),
+                          ]),
+                      ]),
+                      L.divider({ color: 'rule', thickness: 'xs' }),
+                      L.column({ gap: 's' }, [
+                          L.text({ font: 'heading', fontSize: 'm' }, ['Education']),
+                          L.column({ gap: 'xs' }, [
+                              L.text({ fontSize: 's', bold: true }, ['B.S. Computer Science']),
+                              L.text({ fontSize: 's', color: 'text-muted' }, ['Oregon State University, 2014']),
+                          ]),
+                      ]),
+                      L.divider({ color: 'rule', thickness: 'xs' }),
+                      L.column({ gap: 's' }, [
+                          L.text({ font: 'heading', fontSize: 'm' }, ['Languages']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['English (native)']),
+                          L.text({ fontSize: 's', color: 'text-muted' }, ['Spanish (professional)']),
+                      ]),
+                  ]),
+                  L.column({ width: 'fill', padding: 'xl', gap: 'l', height: 'fill' }, [
+                      L.column({ gap: 's' }, [
+                          L.text({ font: 'heading', fontSize: 'l', color: 'primary' }, ['Profile']),
+                          L.divider({ color: 'primary', thickness: 'xs' }),
+                          L.text({ fontSize: 'm' }, ['Software engineer with ten years of experience building fast, reliable systems. I like small teams, clear interfaces and code that is easy to delete.']),
+                      ]),
+                      L.grid({ cols: 3, gap: 'm' }, [
+                          L.column({ gap: 'xs' }, [
+                              L.text({ font: 'heading', fontSize: 'xl', color: 'primary' }, ['10 yrs']),
+                              L.text({ fontSize: 's', color: 'text-muted' }, ['in production systems']),
+                          ]),
+                          L.column({ gap: 'xs' }, [
+                              L.text({ font: 'heading', fontSize: 'xl', color: 'primary' }, ['50M']),
+                              L.text({ fontSize: 's', color: 'text-muted' }, ['events a day, one pipeline']),
+                          ]),
+                          L.column({ gap: 'xs' }, [
+                              L.text({ font: 'heading', fontSize: 'xl', color: 'primary' }, ['-40%']),
+                              L.text({ fontSize: 's', color: 'text-muted' }, ['p99 latency after the rewrite']),
+                          ]),
+                      ]),
+                      L.column({ gap: 'm' }, [
+                          L.text({ font: 'heading', fontSize: 'l', color: 'primary' }, ['Experience']),
+                          L.divider({ color: 'primary', thickness: 'xs' }),
+                          L.column({ gap: 'l' }, [
+                              L.column({ gap: 's' }, [
+                                  L.row({ gap: 'm', align: BoxAlign.Center }, [
+                                      L.text({ width: 'fill', bold: true }, ['Staff Engineer, Northwind Data']),
+                                      L.text({ fontSize: 's', color: 'text-muted' }, ['2021 to present']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Led the design of a streaming pipeline that handles fifty million events a day.']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Cut p99 latency by forty percent with a custom allocator and lock-free queues.']),
+                                  ]),
+                              ]),
+                              L.column({ gap: 's' }, [
+                                  L.row({ gap: 'm', align: BoxAlign.Center }, [
+                                      L.text({ width: 'fill', bold: true }, ['Senior Engineer, Brightside Labs']),
+                                      L.text({ fontSize: 's', color: 'text-muted' }, ['2017 to 2021']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Built a multi-tenant platform that serves eight thousand customers.']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Moved a monolith to services and cut deploys from forty-five minutes to three.']),
+                                  ]),
+                              ]),
+                              L.column({ gap: 's' }, [
+                                  L.row({ gap: 'm', align: BoxAlign.Center }, [
+                                      L.text({ width: 'fill', bold: true }, ['Software Engineer, Orion Systems']),
+                                      L.text({ fontSize: 's', color: 'text-muted' }, ['2014 to 2017']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Wrote firmware for IoT sensors in C and Rust.']),
+                                  ]),
+                                  L.row({ gap: 's' }, [
+                                      L.text({ width: '8pt', color: 'primary' }, ['•']),
+                                      L.text({ width: 'fill' }, ['Shipped the cloud SDKs that three enterprise customers adopted in the first year.']),
+                                  ]),
+                              ]),
+                          ]),
+                      ]),
+                      L.column({ gap: 'm' }, [
+                          L.text({ font: 'heading', fontSize: 'l', color: 'primary' }, ['Selected projects']),
+                          L.divider({ color: 'primary', thickness: 'xs' }),
+                          L.grid({ cols: 2, gap: 'm' }, [
+                              L.column({ gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's' }, [
+                                  L.text({ bold: true }, ['tinyqueue']),
+                                  L.text({ fontSize: 's', color: 'text-muted' }, ['A lock-free queue for Rust, used by four open-source projects.']),
+                              ]),
+                              L.column({ gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's' }, [
+                                  L.text({ bold: true }, ['pgwatch']),
+                                  L.text({ fontSize: 's', color: 'text-muted' }, ['A small tool that explains slow PostgreSQL queries in plain words.']),
+                              ]),
+                              L.column({ gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's' }, [
+                                  L.text({ bold: true }, ['Edge cache talk']),
+                                  L.text({ fontSize: 's', color: 'text-muted' }, ['Gave a conference talk on tail latency and what causes it.']),
+                              ]),
+                              L.column({ gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's' }, [
+                                  L.text({ bold: true }, ['Mentoring']),
+                                  L.text({ fontSize: 's', color: 'text-muted' }, ['Mentor in a program that places career changers in engineering roles.']),
+                              ]),
+                          ]),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
+
+* Python
+
+  ```python
+  L.document(DocumentAttr(size=PageSize.LETTER, font='body', assets=DocumentAssets(fonts=[FontAttr(name='body', core=BuiltinFont.HELVETICA), FontAttr(name='heading', core=BuiltinFont.TIMES_BOLD)]), tokens=DocumentTokens(colors={'primary': '#0f766e', 'surface': '#ffffff', 'surface-alt': '#f0f5f4', 'text-muted': '#5f6b6a', 'rule': '#cfdcda'}, space={'xs': '2pt', 's': '5pt', 'm': '9pt', 'l': '16pt', 'xl': '24pt', 'xxl': '36pt'}, text_size={'xs': '7.5pt', 's': '9pt', 'm': '10.5pt', 'l': '14pt', 'xl': '24pt', 'xxl': '30pt'}), meta=DocumentMeta(title='Résumé: Jordan Ellis', author='Jordan Ellis')), [
+      L.section(SectionAttr(background='surface'), [
+          L.layout(LayoutAttr(margin='0pt'), [
+              L.row(RowAttr(gap='0pt', height='full'), [
+                  L.column(ColumnAttr(width='190pt', height='full', padding='l', gap='l', background='surface-alt'), [
+                      L.column(ColumnAttr(gap='xs'), [
+                          L.text(TextAttr(font='heading', font_size='xl', color='primary'), ['Jordan Ellis']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['Senior Software Engineer'])
+                      ]),
+                      L.divider(DividerAttr(color='rule', thickness='xs')),
+                      L.column(ColumnAttr(gap='s'), [
+                          L.text(TextAttr(font='heading', font_size='m'), ['Contact']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['jordan.ellis@example.com']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['+1 555 0142']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['Portland, OR']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['github.com/jordan-ellis'])
+                      ]),
+                      L.divider(DividerAttr(color='rule', thickness='xs')),
+                      L.column(ColumnAttr(gap='s'), [
+                          L.text(TextAttr(font='heading', font_size='m'), ['Skills']),
+                          L.row(RowAttr(gap='s'), [
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['Rust'])
+                              ]),
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['TypeScript'])
+                              ]),
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['WebAssembly'])
+                              ]),
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['PostgreSQL'])
+                              ]),
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['Kubernetes'])
+                              ]),
+                              L.frame(FrameAttr(padding='s', border='xs primary', radius='s'), [
+                                  L.text(TextAttr(font_size='xs', color='primary'), ['Go'])
+                              ])
+                          ])
+                      ]),
+                      L.divider(DividerAttr(color='rule', thickness='xs')),
+                      L.column(ColumnAttr(gap='s'), [
+                          L.text(TextAttr(font='heading', font_size='m'), ['Education']),
+                          L.column(ColumnAttr(gap='xs'), [
+                              L.text(TextAttr(font_size='s', bold=True), ['B.S. Computer Science']),
+                              L.text(TextAttr(font_size='s', color='text-muted'), ['Oregon State University, 2014'])
+                          ])
+                      ]),
+                      L.divider(DividerAttr(color='rule', thickness='xs')),
+                      L.column(ColumnAttr(gap='s'), [
+                          L.text(TextAttr(font='heading', font_size='m'), ['Languages']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['English (native)']),
+                          L.text(TextAttr(font_size='s', color='text-muted'), ['Spanish (professional)'])
+                      ])
+                  ]),
+                  L.column(ColumnAttr(width='fill', padding='xl', gap='l', height='fill'), [
+                      L.column(ColumnAttr(gap='s'), [
+                          L.text(TextAttr(font='heading', font_size='l', color='primary'), ['Profile']),
+                          L.divider(DividerAttr(color='primary', thickness='xs')),
+                          L.text(TextAttr(font_size='m'), ['Software engineer with ten years of experience building fast, reliable systems. I like small teams, clear interfaces and code that is easy to delete.'])
+                      ]),
+                      L.grid(GridAttr(cols=3, gap='m'), [
+                          L.column(ColumnAttr(gap='xs'), [
+                              L.text(TextAttr(font='heading', font_size='xl', color='primary'), ['10 yrs']),
+                              L.text(TextAttr(font_size='s', color='text-muted'), ['in production systems'])
+                          ]),
+                          L.column(ColumnAttr(gap='xs'), [
+                              L.text(TextAttr(font='heading', font_size='xl', color='primary'), ['50M']),
+                              L.text(TextAttr(font_size='s', color='text-muted'), ['events a day, one pipeline'])
+                          ]),
+                          L.column(ColumnAttr(gap='xs'), [
+                              L.text(TextAttr(font='heading', font_size='xl', color='primary'), ['-40%']),
+                              L.text(TextAttr(font_size='s', color='text-muted'), ['p99 latency after the rewrite'])
+                          ])
+                      ]),
+                      L.column(ColumnAttr(gap='m'), [
+                          L.text(TextAttr(font='heading', font_size='l', color='primary'), ['Experience']),
+                          L.divider(DividerAttr(color='primary', thickness='xs')),
+                          L.column(ColumnAttr(gap='l'), [
+                              L.column(ColumnAttr(gap='s'), [
+                                  L.row(RowAttr(gap='m', align=BoxAlign.CENTER), [
+                                      L.text(TextAttr(width='fill', bold=True), ['Staff Engineer, Northwind Data']),
+                                      L.text(TextAttr(font_size='s', color='text-muted'), ['2021 to present'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Led the design of a streaming pipeline that handles fifty million events a day.'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Cut p99 latency by forty percent with a custom allocator and lock-free queues.'])
+                                  ])
+                              ]),
+                              L.column(ColumnAttr(gap='s'), [
+                                  L.row(RowAttr(gap='m', align=BoxAlign.CENTER), [
+                                      L.text(TextAttr(width='fill', bold=True), ['Senior Engineer, Brightside Labs']),
+                                      L.text(TextAttr(font_size='s', color='text-muted'), ['2017 to 2021'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Built a multi-tenant platform that serves eight thousand customers.'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Moved a monolith to services and cut deploys from forty-five minutes to three.'])
+                                  ])
+                              ]),
+                              L.column(ColumnAttr(gap='s'), [
+                                  L.row(RowAttr(gap='m', align=BoxAlign.CENTER), [
+                                      L.text(TextAttr(width='fill', bold=True), ['Software Engineer, Orion Systems']),
+                                      L.text(TextAttr(font_size='s', color='text-muted'), ['2014 to 2017'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Wrote firmware for IoT sensors in C and Rust.'])
+                                  ]),
+                                  L.row(RowAttr(gap='s'), [
+                                      L.text(TextAttr(width='8pt', color='primary'), ['•']),
+                                      L.text(TextAttr(width='fill'), ['Shipped the cloud SDKs that three enterprise customers adopted in the first year.'])
+                                  ])
+                              ])
+                          ])
+                      ]),
+                      L.column(ColumnAttr(gap='m'), [
+                          L.text(TextAttr(font='heading', font_size='l', color='primary'), ['Selected projects']),
+                          L.divider(DividerAttr(color='primary', thickness='xs')),
+                          L.grid(GridAttr(cols=2, gap='m'), [
+                              L.column(ColumnAttr(gap='xs', padding='m', background='surface-alt', radius='s'), [
+                                  L.text(TextAttr(bold=True), ['tinyqueue']),
+                                  L.text(TextAttr(font_size='s', color='text-muted'), ['A lock-free queue for Rust, used by four open-source projects.'])
+                              ]),
+                              L.column(ColumnAttr(gap='xs', padding='m', background='surface-alt', radius='s'), [
+                                  L.text(TextAttr(bold=True), ['pgwatch']),
+                                  L.text(TextAttr(font_size='s', color='text-muted'), ['A small tool that explains slow PostgreSQL queries in plain words.'])
+                              ]),
+                              L.column(ColumnAttr(gap='xs', padding='m', background='surface-alt', radius='s'), [
+                                  L.text(TextAttr(bold=True), ['Edge cache talk']),
+                                  L.text(TextAttr(font_size='s', color='text-muted'), ['Gave a conference talk on tail latency and what causes it.'])
+                              ]),
+                              L.column(ColumnAttr(gap='xs', padding='m', background='surface-alt', radius='s'), [
+                                  L.text(TextAttr(bold=True), ['Mentoring']),
+                                  L.text(TextAttr(font_size='s', color='text-muted'), ['Mentor in a program that places career changers in engineering roles.'])
+                              ])
+                          ])
+                      ])
+                  ])
+              ])
+          ])
+      ])
+  ])
+  ```
+
+* Java
+
+  ```java
+  L.document(new DocumentAttr().size(PageSize.LETTER).font("body").assets(new DocumentAssets().fonts(List.of(new FontAttr().name("body").core(BuiltinFont.HELVETICA), new FontAttr().name("heading").core(BuiltinFont.TIMES_BOLD)))).tokens(new DocumentTokens().colors(Map.of("primary", "#0f766e", "surface", "#ffffff", "surface-alt", "#f0f5f4", "text-muted", "#5f6b6a", "rule", "#cfdcda")).space(Map.of("xs", "2pt", "s", "5pt", "m", "9pt", "l", "16pt", "xl", "24pt", "xxl", "36pt")).textSize(Map.of("xs", "7.5pt", "s", "9pt", "m", "10.5pt", "l", "14pt", "xl", "24pt", "xxl", "30pt"))).meta(new DocumentMeta().title("Résumé: Jordan Ellis").author("Jordan Ellis")), List.of(
+      L.section(new SectionAttr().background("surface"), List.of(
+          L.layout(new LayoutAttr().margin("0pt"), List.of(
+              L.row(new RowAttr().gap("0pt").height("full"), List.of(
+                  L.column(new ColumnAttr().width("190pt").height("full").padding("l").gap("l").background("surface-alt"), List.of(
+                      L.column(new ColumnAttr().gap("xs"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("xl").color("primary"), List.of("Jordan Ellis")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Senior Software Engineer"))
+                      )),
+                      L.divider(new DividerAttr().color("rule").thickness("xs")),
+                      L.column(new ColumnAttr().gap("s"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("m"), List.of("Contact")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("jordan.ellis@example.com")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("+1 555 0142")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Portland, OR")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("github.com/jordan-ellis"))
+                      )),
+                      L.divider(new DividerAttr().color("rule").thickness("xs")),
+                      L.column(new ColumnAttr().gap("s"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("m"), List.of("Skills")),
+                          L.row(new RowAttr().gap("s"), List.of(
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("Rust"))
+                              )),
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("TypeScript"))
+                              )),
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("WebAssembly"))
+                              )),
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("PostgreSQL"))
+                              )),
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("Kubernetes"))
+                              )),
+                              L.frame(new FrameAttr().padding("s").border("xs primary").radius("s"), List.of(
+                                  L.text(new TextAttr().fontSize("xs").color("primary"), List.of("Go"))
+                              ))
+                          ))
+                      )),
+                      L.divider(new DividerAttr().color("rule").thickness("xs")),
+                      L.column(new ColumnAttr().gap("s"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("m"), List.of("Education")),
+                          L.column(new ColumnAttr().gap("xs"), List.of(
+                              L.text(new TextAttr().fontSize("s").bold(true), List.of("B.S. Computer Science")),
+                              L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Oregon State University, 2014"))
+                          ))
+                      )),
+                      L.divider(new DividerAttr().color("rule").thickness("xs")),
+                      L.column(new ColumnAttr().gap("s"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("m"), List.of("Languages")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("English (native)")),
+                          L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Spanish (professional)"))
+                      ))
+                  )),
+                  L.column(new ColumnAttr().width("fill").padding("xl").gap("l").height("fill"), List.of(
+                      L.column(new ColumnAttr().gap("s"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("l").color("primary"), List.of("Profile")),
+                          L.divider(new DividerAttr().color("primary").thickness("xs")),
+                          L.text(new TextAttr().fontSize("m"), List.of("Software engineer with ten years of experience building fast, reliable systems. I like small teams, clear interfaces and code that is easy to delete."))
+                      )),
+                      L.grid(new GridAttr().cols(3).gap("m"), List.of(
+                          L.column(new ColumnAttr().gap("xs"), List.of(
+                              L.text(new TextAttr().font("heading").fontSize("xl").color("primary"), List.of("10 yrs")),
+                              L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("in production systems"))
+                          )),
+                          L.column(new ColumnAttr().gap("xs"), List.of(
+                              L.text(new TextAttr().font("heading").fontSize("xl").color("primary"), List.of("50M")),
+                              L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("events a day, one pipeline"))
+                          )),
+                          L.column(new ColumnAttr().gap("xs"), List.of(
+                              L.text(new TextAttr().font("heading").fontSize("xl").color("primary"), List.of("-40%")),
+                              L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("p99 latency after the rewrite"))
+                          ))
+                      )),
+                      L.column(new ColumnAttr().gap("m"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("l").color("primary"), List.of("Experience")),
+                          L.divider(new DividerAttr().color("primary").thickness("xs")),
+                          L.column(new ColumnAttr().gap("l"), List.of(
+                              L.column(new ColumnAttr().gap("s"), List.of(
+                                  L.row(new RowAttr().gap("m").align(BoxAlign.CENTER), List.of(
+                                      L.text(new TextAttr().width("fill").bold(true), List.of("Staff Engineer, Northwind Data")),
+                                      L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("2021 to present"))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Led the design of a streaming pipeline that handles fifty million events a day."))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Cut p99 latency by forty percent with a custom allocator and lock-free queues."))
+                                  ))
+                              )),
+                              L.column(new ColumnAttr().gap("s"), List.of(
+                                  L.row(new RowAttr().gap("m").align(BoxAlign.CENTER), List.of(
+                                      L.text(new TextAttr().width("fill").bold(true), List.of("Senior Engineer, Brightside Labs")),
+                                      L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("2017 to 2021"))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Built a multi-tenant platform that serves eight thousand customers."))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Moved a monolith to services and cut deploys from forty-five minutes to three."))
+                                  ))
+                              )),
+                              L.column(new ColumnAttr().gap("s"), List.of(
+                                  L.row(new RowAttr().gap("m").align(BoxAlign.CENTER), List.of(
+                                      L.text(new TextAttr().width("fill").bold(true), List.of("Software Engineer, Orion Systems")),
+                                      L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("2014 to 2017"))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Wrote firmware for IoT sensors in C and Rust."))
+                                  )),
+                                  L.row(new RowAttr().gap("s"), List.of(
+                                      L.text(new TextAttr().width("8pt").color("primary"), List.of("•")),
+                                      L.text(new TextAttr().width("fill"), List.of("Shipped the cloud SDKs that three enterprise customers adopted in the first year."))
+                                  ))
+                              ))
+                          ))
+                      )),
+                      L.column(new ColumnAttr().gap("m"), List.of(
+                          L.text(new TextAttr().font("heading").fontSize("l").color("primary"), List.of("Selected projects")),
+                          L.divider(new DividerAttr().color("primary").thickness("xs")),
+                          L.grid(new GridAttr().cols(2).gap("m"), List.of(
+                              L.column(new ColumnAttr().gap("xs").padding("m").background("surface-alt").radius("s"), List.of(
+                                  L.text(new TextAttr().bold(true), List.of("tinyqueue")),
+                                  L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("A lock-free queue for Rust, used by four open-source projects."))
+                              )),
+                              L.column(new ColumnAttr().gap("xs").padding("m").background("surface-alt").radius("s"), List.of(
+                                  L.text(new TextAttr().bold(true), List.of("pgwatch")),
+                                  L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("A small tool that explains slow PostgreSQL queries in plain words."))
+                              )),
+                              L.column(new ColumnAttr().gap("xs").padding("m").background("surface-alt").radius("s"), List.of(
+                                  L.text(new TextAttr().bold(true), List.of("Edge cache talk")),
+                                  L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Gave a conference talk on tail latency and what causes it."))
+                              )),
+                              L.column(new ColumnAttr().gap("xs").padding("m").background("surface-alt").radius("s"), List.of(
+                                  L.text(new TextAttr().bold(true), List.of("Mentoring")),
+                                  L.text(new TextAttr().fontSize("s").color("text-muted"), List.of("Mentor in a program that places career changers in engineering roles."))
+                              ))
+                          ))
+                      ))
+                  ))
+              ))
+          ))
+      ))
+  ))
+  ```
+
+* C#
+
+  ```csharp
+  L.Document(new() { Size = PageSize.Letter, Font = "body", Assets = new DocumentAssets(Fonts: [new FontAttr { Name = "body", Core = BuiltinFont.Helvetica }, new FontAttr { Name = "heading", Core = BuiltinFont.TimesBold }]), Tokens = new DocumentTokens(Colors: new() { ["primary"] = "#0f766e", ["surface"] = "#ffffff", ["surface-alt"] = "#f0f5f4", ["text-muted"] = "#5f6b6a", ["rule"] = "#cfdcda" }, Space: new() { ["xs"] = "2pt", ["s"] = "5pt", ["m"] = "9pt", ["l"] = "16pt", ["xl"] = "24pt", ["xxl"] = "36pt" }, TextSize: new() { ["xs"] = "7.5pt", ["s"] = "9pt", ["m"] = "10.5pt", ["l"] = "14pt", ["xl"] = "24pt", ["xxl"] = "30pt" }), Meta = new() { Title = "Résumé: Jordan Ellis", Author = "Jordan Ellis" } }, [
+      L.Section(new() { Background = "surface" }, [
+          L.Layout(new() { Margin = "0pt" }, [
+              L.Row(new() { Gap = "0pt", Height = "full" }, [
+                  L.Column(new() { Width = "190pt", Height = "full", Padding = "l", Gap = "l", Background = "surface-alt" }, [
+                      L.Column(new() { Gap = "xs" }, [
+                          L.Text(new() { Font = "heading", FontSize = "xl", Color = "primary" }, ["Jordan Ellis"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Senior Software Engineer"]),
+                      ]),
+                      L.Divider(new() { Color = "rule", Thickness = "xs" }),
+                      L.Column(new() { Gap = "s" }, [
+                          L.Text(new() { Font = "heading", FontSize = "m" }, ["Contact"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["jordan.ellis@example.com"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["+1 555 0142"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Portland, OR"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["github.com/jordan-ellis"]),
+                      ]),
+                      L.Divider(new() { Color = "rule", Thickness = "xs" }),
+                      L.Column(new() { Gap = "s" }, [
+                          L.Text(new() { Font = "heading", FontSize = "m" }, ["Skills"]),
+                          L.Row(new() { Gap = "s" }, [
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["Rust"]),
+                              ]),
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["TypeScript"]),
+                              ]),
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["WebAssembly"]),
+                              ]),
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["PostgreSQL"]),
+                              ]),
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["Kubernetes"]),
+                              ]),
+                              L.Frame(new() { Padding = "s", Border = "xs primary", Radius = "s" }, [
+                                  L.Text(new() { FontSize = "xs", Color = "primary" }, ["Go"]),
+                              ]),
+                          ]),
+                      ]),
+                      L.Divider(new() { Color = "rule", Thickness = "xs" }),
+                      L.Column(new() { Gap = "s" }, [
+                          L.Text(new() { Font = "heading", FontSize = "m" }, ["Education"]),
+                          L.Column(new() { Gap = "xs" }, [
+                              L.Text(new() { FontSize = "s", Bold = true }, ["B.S. Computer Science"]),
+                              L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Oregon State University, 2014"]),
+                          ]),
+                      ]),
+                      L.Divider(new() { Color = "rule", Thickness = "xs" }),
+                      L.Column(new() { Gap = "s" }, [
+                          L.Text(new() { Font = "heading", FontSize = "m" }, ["Languages"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["English (native)"]),
+                          L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Spanish (professional)"]),
+                      ]),
+                  ]),
+                  L.Column(new() { Width = "fill", Padding = "xl", Gap = "l", Height = "fill" }, [
+                      L.Column(new() { Gap = "s" }, [
+                          L.Text(new() { Font = "heading", FontSize = "l", Color = "primary" }, ["Profile"]),
+                          L.Divider(new() { Color = "primary", Thickness = "xs" }),
+                          L.Text(new() { FontSize = "m" }, ["Software engineer with ten years of experience building fast, reliable systems. I like small teams, clear interfaces and code that is easy to delete."]),
+                      ]),
+                      L.Grid(new() { Cols = 3, Gap = "m" }, [
+                          L.Column(new() { Gap = "xs" }, [
+                              L.Text(new() { Font = "heading", FontSize = "xl", Color = "primary" }, ["10 yrs"]),
+                              L.Text(new() { FontSize = "s", Color = "text-muted" }, ["in production systems"]),
+                          ]),
+                          L.Column(new() { Gap = "xs" }, [
+                              L.Text(new() { Font = "heading", FontSize = "xl", Color = "primary" }, ["50M"]),
+                              L.Text(new() { FontSize = "s", Color = "text-muted" }, ["events a day, one pipeline"]),
+                          ]),
+                          L.Column(new() { Gap = "xs" }, [
+                              L.Text(new() { Font = "heading", FontSize = "xl", Color = "primary" }, ["-40%"]),
+                              L.Text(new() { FontSize = "s", Color = "text-muted" }, ["p99 latency after the rewrite"]),
+                          ]),
+                      ]),
+                      L.Column(new() { Gap = "m" }, [
+                          L.Text(new() { Font = "heading", FontSize = "l", Color = "primary" }, ["Experience"]),
+                          L.Divider(new() { Color = "primary", Thickness = "xs" }),
+                          L.Column(new() { Gap = "l" }, [
+                              L.Column(new() { Gap = "s" }, [
+                                  L.Row(new() { Gap = "m", Align = BoxAlign.Center }, [
+                                      L.Text(new() { Width = "fill", Bold = true }, ["Staff Engineer, Northwind Data"]),
+                                      L.Text(new() { FontSize = "s", Color = "text-muted" }, ["2021 to present"]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Led the design of a streaming pipeline that handles fifty million events a day."]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Cut p99 latency by forty percent with a custom allocator and lock-free queues."]),
+                                  ]),
+                              ]),
+                              L.Column(new() { Gap = "s" }, [
+                                  L.Row(new() { Gap = "m", Align = BoxAlign.Center }, [
+                                      L.Text(new() { Width = "fill", Bold = true }, ["Senior Engineer, Brightside Labs"]),
+                                      L.Text(new() { FontSize = "s", Color = "text-muted" }, ["2017 to 2021"]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Built a multi-tenant platform that serves eight thousand customers."]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Moved a monolith to services and cut deploys from forty-five minutes to three."]),
+                                  ]),
+                              ]),
+                              L.Column(new() { Gap = "s" }, [
+                                  L.Row(new() { Gap = "m", Align = BoxAlign.Center }, [
+                                      L.Text(new() { Width = "fill", Bold = true }, ["Software Engineer, Orion Systems"]),
+                                      L.Text(new() { FontSize = "s", Color = "text-muted" }, ["2014 to 2017"]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Wrote firmware for IoT sensors in C and Rust."]),
+                                  ]),
+                                  L.Row(new() { Gap = "s" }, [
+                                      L.Text(new() { Width = "8pt", Color = "primary" }, ["•"]),
+                                      L.Text(new() { Width = "fill" }, ["Shipped the cloud SDKs that three enterprise customers adopted in the first year."]),
+                                  ]),
+                              ]),
+                          ]),
+                      ]),
+                      L.Column(new() { Gap = "m" }, [
+                          L.Text(new() { Font = "heading", FontSize = "l", Color = "primary" }, ["Selected projects"]),
+                          L.Divider(new() { Color = "primary", Thickness = "xs" }),
+                          L.Grid(new() { Cols = 2, Gap = "m" }, [
+                              L.Column(new() { Gap = "xs", Padding = "m", Background = "surface-alt", Radius = "s" }, [
+                                  L.Text(new() { Bold = true }, ["tinyqueue"]),
+                                  L.Text(new() { FontSize = "s", Color = "text-muted" }, ["A lock-free queue for Rust, used by four open-source projects."]),
+                              ]),
+                              L.Column(new() { Gap = "xs", Padding = "m", Background = "surface-alt", Radius = "s" }, [
+                                  L.Text(new() { Bold = true }, ["pgwatch"]),
+                                  L.Text(new() { FontSize = "s", Color = "text-muted" }, ["A small tool that explains slow PostgreSQL queries in plain words."]),
+                              ]),
+                              L.Column(new() { Gap = "xs", Padding = "m", Background = "surface-alt", Radius = "s" }, [
+                                  L.Text(new() { Bold = true }, ["Edge cache talk"]),
+                                  L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Gave a conference talk on tail latency and what causes it."]),
+                              ]),
+                              L.Column(new() { Gap = "xs", Padding = "m", Background = "surface-alt", Radius = "s" }, [
+                                  L.Text(new() { Bold = true }, ["Mentoring"]),
+                                  L.Text(new() { FontSize = "s", Color = "text-muted" }, ["Mentor in a program that places career changers in engineering roles."]),
+                              ]),
+                          ]),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
+
+* PHP
+
+  ```php
+  L::document(new DocumentAttr(size: PageSize::Letter, font: 'body', assets: new DocumentAssets(fonts: [new FontAttr(name: 'body', core: BuiltinFont::Helvetica), new FontAttr(name: 'heading', core: BuiltinFont::TimesBold)]), tokens: new DocumentTokens(colors: ['primary' => '#0f766e', 'surface' => '#ffffff', 'surface-alt' => '#f0f5f4', 'text-muted' => '#5f6b6a', 'rule' => '#cfdcda'], space: ['xs' => '2pt', 's' => '5pt', 'm' => '9pt', 'l' => '16pt', 'xl' => '24pt', 'xxl' => '36pt'], textSize: ['xs' => '7.5pt', 's' => '9pt', 'm' => '10.5pt', 'l' => '14pt', 'xl' => '24pt', 'xxl' => '30pt']), meta: new DocumentMeta(title: 'Résumé: Jordan Ellis', author: 'Jordan Ellis')), [
+      L::section(new SectionAttr(background: 'surface'), [
+          L::layout(new LayoutAttr(margin: '0pt'), [
+              L::row(new RowAttr(gap: '0pt', height: 'full'), [
+                  L::column(new ColumnAttr(width: '190pt', height: 'full', padding: 'l', gap: 'l', background: 'surface-alt'), [
+                      L::column(new ColumnAttr(gap: 'xs'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'xl', color: 'primary'), ['Jordan Ellis']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Senior Software Engineer']),
+                      ]),
+                      L::divider(new DividerAttr(color: 'rule', thickness: 'xs')),
+                      L::column(new ColumnAttr(gap: 's'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'm'), ['Contact']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['jordan.ellis@example.com']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['+1 555 0142']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Portland, OR']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['github.com/jordan-ellis']),
+                      ]),
+                      L::divider(new DividerAttr(color: 'rule', thickness: 'xs')),
+                      L::column(new ColumnAttr(gap: 's'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'm'), ['Skills']),
+                          L::row(new RowAttr(gap: 's'), [
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['Rust']),
+                              ]),
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['TypeScript']),
+                              ]),
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['WebAssembly']),
+                              ]),
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['PostgreSQL']),
+                              ]),
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['Kubernetes']),
+                              ]),
+                              L::frame(new FrameAttr(padding: 's', border: 'xs primary', radius: 's'), [
+                                  L::text(new TextAttr(fontSize: 'xs', color: 'primary'), ['Go']),
+                              ]),
+                          ]),
+                      ]),
+                      L::divider(new DividerAttr(color: 'rule', thickness: 'xs')),
+                      L::column(new ColumnAttr(gap: 's'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'm'), ['Education']),
+                          L::column(new ColumnAttr(gap: 'xs'), [
+                              L::text(new TextAttr(fontSize: 's', bold: true), ['B.S. Computer Science']),
+                              L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Oregon State University, 2014']),
+                          ]),
+                      ]),
+                      L::divider(new DividerAttr(color: 'rule', thickness: 'xs')),
+                      L::column(new ColumnAttr(gap: 's'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'm'), ['Languages']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['English (native)']),
+                          L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Spanish (professional)']),
+                      ]),
+                  ]),
+                  L::column(new ColumnAttr(width: 'fill', padding: 'xl', gap: 'l', height: 'fill'), [
+                      L::column(new ColumnAttr(gap: 's'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'l', color: 'primary'), ['Profile']),
+                          L::divider(new DividerAttr(color: 'primary', thickness: 'xs')),
+                          L::text(new TextAttr(fontSize: 'm'), ['Software engineer with ten years of experience building fast, reliable systems. I like small teams, clear interfaces and code that is easy to delete.']),
+                      ]),
+                      L::grid(new GridAttr(cols: 3, gap: 'm'), [
+                          L::column(new ColumnAttr(gap: 'xs'), [
+                              L::text(new TextAttr(font: 'heading', fontSize: 'xl', color: 'primary'), ['10 yrs']),
+                              L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['in production systems']),
+                          ]),
+                          L::column(new ColumnAttr(gap: 'xs'), [
+                              L::text(new TextAttr(font: 'heading', fontSize: 'xl', color: 'primary'), ['50M']),
+                              L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['events a day, one pipeline']),
+                          ]),
+                          L::column(new ColumnAttr(gap: 'xs'), [
+                              L::text(new TextAttr(font: 'heading', fontSize: 'xl', color: 'primary'), ['-40%']),
+                              L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['p99 latency after the rewrite']),
+                          ]),
+                      ]),
+                      L::column(new ColumnAttr(gap: 'm'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'l', color: 'primary'), ['Experience']),
+                          L::divider(new DividerAttr(color: 'primary', thickness: 'xs')),
+                          L::column(new ColumnAttr(gap: 'l'), [
+                              L::column(new ColumnAttr(gap: 's'), [
+                                  L::row(new RowAttr(gap: 'm', align: BoxAlign::Center), [
+                                      L::text(new TextAttr(width: 'fill', bold: true), ['Staff Engineer, Northwind Data']),
+                                      L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['2021 to present']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Led the design of a streaming pipeline that handles fifty million events a day.']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Cut p99 latency by forty percent with a custom allocator and lock-free queues.']),
+                                  ]),
+                              ]),
+                              L::column(new ColumnAttr(gap: 's'), [
+                                  L::row(new RowAttr(gap: 'm', align: BoxAlign::Center), [
+                                      L::text(new TextAttr(width: 'fill', bold: true), ['Senior Engineer, Brightside Labs']),
+                                      L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['2017 to 2021']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Built a multi-tenant platform that serves eight thousand customers.']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Moved a monolith to services and cut deploys from forty-five minutes to three.']),
+                                  ]),
+                              ]),
+                              L::column(new ColumnAttr(gap: 's'), [
+                                  L::row(new RowAttr(gap: 'm', align: BoxAlign::Center), [
+                                      L::text(new TextAttr(width: 'fill', bold: true), ['Software Engineer, Orion Systems']),
+                                      L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['2014 to 2017']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Wrote firmware for IoT sensors in C and Rust.']),
+                                  ]),
+                                  L::row(new RowAttr(gap: 's'), [
+                                      L::text(new TextAttr(width: '8pt', color: 'primary'), ['•']),
+                                      L::text(new TextAttr(width: 'fill'), ['Shipped the cloud SDKs that three enterprise customers adopted in the first year.']),
+                                  ]),
+                              ]),
+                          ]),
+                      ]),
+                      L::column(new ColumnAttr(gap: 'm'), [
+                          L::text(new TextAttr(font: 'heading', fontSize: 'l', color: 'primary'), ['Selected projects']),
+                          L::divider(new DividerAttr(color: 'primary', thickness: 'xs')),
+                          L::grid(new GridAttr(cols: 2, gap: 'm'), [
+                              L::column(new ColumnAttr(gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's'), [
+                                  L::text(new TextAttr(bold: true), ['tinyqueue']),
+                                  L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['A lock-free queue for Rust, used by four open-source projects.']),
+                              ]),
+                              L::column(new ColumnAttr(gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's'), [
+                                  L::text(new TextAttr(bold: true), ['pgwatch']),
+                                  L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['A small tool that explains slow PostgreSQL queries in plain words.']),
+                              ]),
+                              L::column(new ColumnAttr(gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's'), [
+                                  L::text(new TextAttr(bold: true), ['Edge cache talk']),
+                                  L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Gave a conference talk on tail latency and what causes it.']),
+                              ]),
+                              L::column(new ColumnAttr(gap: 'xs', padding: 'm', background: 'surface-alt', radius: 's'), [
+                                  L::text(new TextAttr(bold: true), ['Mentoring']),
+                                  L::text(new TextAttr(fontSize: 's', color: 'text-muted'), ['Mentor in a program that places career changers in engineering roles.']),
+                              ]),
+                          ]),
+                      ]),
+                  ]),
+              ]),
+          ]),
+      ]),
+  ])
+  ```
