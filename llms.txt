@@ -1,0 +1,23 @@
+# Lpdf
+
+> Lpdf renders PDF documents written in XML, from Node.js, .NET, PHP, Python and Java. One engine runs in every SDK, so the same document gives the same PDF in each.
+
+- A document is XML: `<lpdf>`, `<document>`, `<section>`, then a `<layout>` that flows its content over the pages, and layers that place content at coordinates. Each XML example in the docs is followed by the same document built in code in JavaScript, Python, Java, C# and PHP, which `lpdf codegen` writes from the XML.
+- What Lpdf supports, with the version each feature is in since, is listed in [FEATURES.md](https://github.com/lpdfio/lpdf/blob/main/FEATURES.md). What it does not list is not supported.
+- For a coding agent, the agent skill teaches the format and a loop of rendering the document and looking at the PDF: [Agent skill](https://lpdf.io/docs/agent-skill/).
+
+## Documentation Sets
+
+- [Abridged documentation](https://lpdf.io/docs/llms-small.txt): a compact version of the documentation for Lpdf, with non-essential content removed
+- [Complete documentation](https://lpdf.io/docs/llms-full.txt): the full documentation for Lpdf
+- [Getting started](https://lpdf.io/docs/_llms-txt/getting-started.txt): installing an SDK, rendering a first PDF, the license key, the VS Code extension and the agent skill
+- [Examples](https://lpdf.io/docs/_llms-txt/examples.txt): whole documents: a letter, a résumé, an invoice, a report, a contract, a brochure and a book
+- [Document](https://lpdf.io/docs/_llms-txt/document.txt): sections, the table of contents, Markdown, and every element of the layout and of a layer
+- [Data](https://lpdf.io/docs/_llms-txt/data.txt): filling a document from JSON data
+- [Standards and print](https://lpdf.io/docs/_llms-txt/standards-and-print.txt): PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD, encryption, attachments, and stamping, merging and splitting PDFs
+- [Reference](https://lpdf.io/docs/_llms-txt/reference.txt): the XML schema and every element with its attributes
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
